@@ -1,0 +1,4327 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model new_business {
+  id                            Int                              @id @default(autoincrement())
+  user_id                       Int?
+  subscription_id               Int?
+  subscription_type             String?
+  name                          String
+  email                         String
+  phone_number                  String                           @unique
+  logo_url                      String?
+  size_category                 String?
+  start_date                    DateTime?                        @db.Date
+  is_vietnamese_owned           Boolean                          @default(false)
+  description                   String?
+  address                       String
+  latitude                      Decimal                          @db.Decimal(10, 6)
+  longitude                     Decimal                          @db.Decimal(10, 6)
+  website_url                   String?
+  facebook                      String?
+  instagram                     String?
+  linkedin                      String?
+  twitter                       String?
+  tiktok                        String?
+  youtube                       String?
+  social_connections            Json?
+  operating_hours               Json?
+  revenue_report_url            String?
+  w9_form_url                   String?
+  w9_form_status                String?                          @default("not_submitted")
+  w9_form_submitted_at          DateTime?
+  w9_form_reviewed_at           DateTime?
+  w9_form_review_notes          String?
+  ai_validation_result          String?
+  ai_confidence_score           Float?
+  ai_recommendation             String?                          @db.VarChar(20)
+  ai_extracted_data             String?
+  verification_document_type    String?                          @db.VarChar(50)
+  certification_urls            Json?
+  custom_field_1_title          String?
+  custom_field_1_url            String?
+  custom_field_2_title          String?
+  custom_field_2_url            String?
+  custom_field_3_title          String?
+  custom_field_3_url            String?
+  terms_of_service              String?
+  business_policy               String?
+  form_step                     Int?
+  status                        String                           @default("active")
+  created_at                    DateTime                         @default(now())
+  updated_at                    DateTime                         @default(now()) @updatedAt
+  agent_id                      Int?
+  accepts_walk_ins              Boolean                          @default(false)
+  category_id                   String?
+  category_name                 String?
+  domain_status                 String                           @default("not_started")
+  private_domain                String?
+  subcategory_id                String?
+  subcategory_name              String?
+  custom_domain_verified        Boolean                          @default(false)
+  allows_last_minute_booking    Boolean                          @default(false)
+  last_minute_booking_hours     Int?                             @db.SmallInt
+  observes_holidays             Boolean                          @default(false)
+  selected_holidays             Json?
+  timezone                      String?                          @default("America/New_York") @db.VarChar(50)
+  primary_color                 String?                          @db.VarChar(7)
+  business_phone_number         String?                          @db.VarChar(20)
+  claim_status                  String?                          @default("approved") @db.VarChar(20)
+  ai_receptionist_name          String?                          @default("Amanda") @db.VarChar(100)
+  ai_receptionist_personality   String?                          @default("friendly and professional assistant") @db.VarChar(500)
+  checkin_mode                  String?                          @default("booking_signup") @db.VarChar(20)
+  rotation_mode                 String?                          @default("normal") @db.VarChar(20)
+  rwg_enabled                   Boolean                          @default(false)
+  agent_access_requests         agent_access_request[]
+  agent_tasks                   agent_task[]
+  ai_automation_metrics         ai_automation_metric[]
+  appointments                  appointment[]
+  blog_banner_system            blog_banner_system[]
+  blogs                         blogs_table[]
+  business_bookmarks            business_bookmark[]
+  call_logs                     business_call_log[]
+  calling_hours                 business_calling_hour[]
+  claims                        business_claim[]
+  combo_services                business_combo_service[]
+  custom_services               business_custom_service[]
+  business_customers            business_customer[]
+  gallery_images                business_gallery[]
+  business_interactions         business_interaction[]
+  business_likes                business_like[]
+  review_likes                  business_review_like[]
+  reviews                       business_review[]
+  static_otp                    business_static_otp?
+  testimonials                  business_testimonial[]
+  twilio_access_requests        business_twilio_access_request[]
+  twilio_credits                business_twilio_credit?
+  twilio_phones                 business_twilio_phone[]
+  business_views                business_view[]
+  voicemail_logs                business_voicemail_log[]
+  career_page_cms               career_page_cms[]
+  combo_service_favorites       combo_service_favorite[]
+  coupon_usages                 coupon_usage[]
+  coupons                       coupon[]
+  gift_card_instances           gift_card_instance[]
+  gift_card_page_cms            gift_card_page_cms[]
+  gift_card_policies            gift_card_policy[]
+  gift_card_redemptions         gift_card_redemption[]
+  gift_card_templates           gift_card_template[]
+  google_business_connections   google_business_connection[]
+  homepage_banner_system        homepage_banner_system[]
+  invoices                      invoice[]
+  payment_transactions          payment_transaction[]
+  promotional_campaigns         promotional_campaign[]
+  promotional_otps              promotional_otp[]
+  promotional_redemptions       promotional_redemption[]
+  sales_calculation_logs        sales_calculation_log[]
+  sales_materials               sales_material[]
+  seo_suggestion_applications   seo_suggestion_application[]
+  service_banner_system         service_banner_system[]
+  service_favorites             service_favorite[]
+  support_tickets               support_ticket[]
+  technician_assignment_jobs    technician_assignment_job[]
+  technician_block_times        technician_block_time[]
+  technicians                   technician[]
+  template_triggers             template_trigger[]
+  templates                     template[]
+  theme1_cms_about_us           theme1_cms_about_us?
+  theme1_cms_gallery            theme1_cms_gallery[]
+  user_carts                    user_cart[]
+  user_notifications            user_notification[]
+  user_subcategory_interactions user_subcategory_interaction[]
+  qr_checkin_logs               qr_checkin_log[]
+  image_generation_logs         service_image_generation_log[]
+  menu_extraction_jobs          service_menu_extraction_job[]
+  naily_setup_progress          naily_setup_progress?
+  rotation_groups               rotation_group[]
+  technician_daily_arrivals     technician_daily_arrival[]
+  subscription                  business_subscription?
+
+  @@index([user_id])
+  @@index([agent_id])
+  @@index([subscription_id])
+  @@index([subscription_type])
+  @@index([size_category])
+  @@index([email])
+  @@index([phone_number])
+  @@index([business_phone_number])
+  @@index([primary_color])
+  @@index([is_vietnamese_owned])
+  @@index([accepts_walk_ins])
+  @@index([domain_status])
+  @@index([custom_domain_verified])
+  @@index([category_id])
+  @@index([subcategory_id])
+  @@index([latitude, longitude])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([form_step])
+  @@index([status])
+  @@index([w9_form_status])
+  @@index([w9_form_submitted_at])
+  @@index([allows_last_minute_booking])
+  @@index([observes_holidays])
+  @@index([timezone])
+  @@index([claim_status])
+  @@index([checkin_mode])
+  @@index([rotation_mode])
+  @@index([rwg_enabled])
+  @@map("new_businesses")
+}
+
+model naily_setup_progress {
+  id          Int      @id @default(autoincrement())
+  business_id Int      @unique
+  flags       Json     @default("{}")
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+
+  business new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@map("naily_setup_progress")
+}
+
+model new_business_draft {
+  id                         Int       @id @default(autoincrement())
+  agent_id                   Int?
+  task_id                    String?   @db.VarChar(100)
+  user_id                    Int?
+  subscription_id            Int?
+  subscription_type          String?
+  name                       String
+  email                      String
+  phone_number               String
+  logo_url                   String?
+  size_category              String?
+  start_date                 DateTime? @db.Date
+  is_vietnamese_owned        Boolean   @default(false)
+  description                String?
+  address                    String
+  latitude                   Decimal   @db.Decimal(10, 6)
+  longitude                  Decimal   @db.Decimal(10, 6)
+  website_url                String?
+  facebook                   String?
+  instagram                  String?
+  linkedin                   String?
+  twitter                    String?
+  tiktok                     String?
+  youtube                    String?
+  operating_hours            Json?
+  revenue_report_url         String?
+  w9_form_url                String?
+  w9_form_status             String?   @default("not_submitted")
+  w9_form_submitted_at       DateTime?
+  w9_form_reviewed_at        DateTime?
+  w9_form_review_notes       String?
+  ai_validation_result       String?
+  ai_confidence_score        Float?
+  ai_recommendation          String?   @db.VarChar(20)
+  ai_extracted_data          String?
+  verification_document_type String?   @db.VarChar(50)
+  certification_urls         Json?
+  custom_field_1_title       String?
+  custom_field_1_url         String?
+  custom_field_2_title       String?
+  custom_field_2_url         String?
+  custom_field_3_title       String?
+  custom_field_3_url         String?
+  terms_of_service           String?
+  business_policy            String?
+  form_step                  Int?
+  accepts_walk_ins           Boolean   @default(false)
+  category_id                String?
+  category_name              String?
+  subcategory_id             String?
+  subcategory_name           String?
+  allows_last_minute_booking Boolean   @default(false)
+  last_minute_booking_hours  Int?      @db.SmallInt
+  observes_holidays          Boolean   @default(false)
+  selected_holidays          Json?
+  timezone                   String?   @default("America/New_York") @db.VarChar(50)
+  primary_color              String?   @db.VarChar(7)
+  business_phone_number      String?   @db.VarChar(20)
+  claim_status               String?   @default("approved") @db.VarChar(20)
+  // Owner verification & commission tracking (agent onboarding)
+  owner_verification_status  String?   @default("not_sent") @db.VarChar(30)
+  owner_verified_at          DateTime?
+  owner_verification_token   String?   @db.VarChar(255)
+  owner_change_request_notes String?
+  admin_change_request_notes String?
+  commission_completion_pct  Decimal?  @db.Decimal(5, 2)
+  commission_amount          Decimal?  @db.Decimal(10, 2)
+  commission_status          String?   @default("draft") @db.VarChar(20)
+  status                     String    @default("pending") @db.VarChar(20)
+  review_metadata            Json?
+  created_at                 DateTime  @default(now())
+  updated_at                 DateTime  @default(now()) @updatedAt
+
+  @@unique([agent_id, task_id])
+  @@index([agent_id])
+  @@index([task_id])
+  @@index([user_id])
+  @@index([subscription_id])
+  @@index([status])
+  @@index([owner_verification_status])
+  @@index([commission_status])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([agent_id, task_id])
+  @@map("new_business_drafts")
+}
+
+/// Agent onboarding checklist items used to compute completion percentage and commission.
+model agent_onboarding_checklist_item {
+  id                Int      @id @default(autoincrement())
+  code              String   @db.VarChar(50)
+  label             String   @db.VarChar(255)
+  description       String?
+  percentage_weight Decimal  @db.Decimal(5, 2)
+  is_active         Boolean  @default(true)
+  created_at        DateTime @default(now())
+  updated_at        DateTime @default(now()) @updatedAt
+
+  @@unique([code])
+  @@index([is_active])
+  @@map("agent_onboarding_checklist_items")
+}
+
+model agent_task {
+  id                 Int          @id @default(autoincrement())
+  agent_id           Int
+  business_id        Int
+  task_type          String       @default("checklist_completion") @db.VarChar(50)
+  priority           String       @default("high") @db.VarChar(20)
+  status             String       @default("pending") @db.VarChar(20)
+  admin_status       String?      @db.VarChar(20)
+  assigned_at        DateTime     @default(now())
+  expires_at         DateTime
+  started_at         DateTime?
+  submitted_at       DateTime?
+  completed_at       DateTime?
+  revoked_at         DateTime?
+  commission_amount  Decimal?     @db.Decimal(10, 2)
+  commission_earned  Boolean      @default(false)
+  checklist_snapshot Json
+  business_snapshot  Json?
+  metadata           Json?
+  created_at         DateTime     @default(now())
+  updated_at         DateTime     @default(now()) @updatedAt
+  business           new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([agent_id])
+  @@index([business_id])
+  @@index([status])
+  @@index([expires_at])
+  @@index([created_at])
+  @@index([task_type])
+  @@index([priority])
+  @@index([admin_status])
+  @@index([agent_id, status])
+  @@index([business_id, status])
+  @@index([agent_id, created_at])
+  @@map("agent_tasks")
+}
+
+model business_testimonial {
+  id          Int          @id @default(autoincrement())
+  business_id Int
+  title       String       @db.VarChar(100)
+  full_name   String       @db.VarChar(100)
+  designation String?      @db.VarChar(100)
+  email       String       @db.VarChar(255)
+  content     String       @db.VarChar(150)
+  rating      Int          @db.SmallInt
+  photo_url   String?
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @default(now()) @updatedAt
+  business    new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([rating])
+  @@index([created_at])
+  @@map("business_testimonials")
+}
+
+model business_review {
+  id             Int                     @id @default(autoincrement())
+  business_id    Int
+  user_id        Int
+  rating         Int                     @db.SmallInt
+  title          String                  @db.VarChar(150)
+  content        String
+  created_at     DateTime                @default(now())
+  updated_at     DateTime                @default(now()) @updatedAt
+  appointment_id Int?
+  technician_id  Int?
+  files          business_review_file[]
+  flags          business_review_flag[]
+  likes          business_review_like[]
+  replies        business_review_reply[]
+  business       new_business            @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@unique([appointment_id, user_id])
+  @@index([business_id])
+  @@index([user_id])
+  @@index([appointment_id])
+  @@index([technician_id])
+  @@index([rating])
+  @@index([created_at])
+  @@index([business_id, user_id])
+  @@index([technician_id, rating])
+  @@map("business_reviews")
+}
+
+model business_review_reply {
+  id         Int                          @id @default(autoincrement())
+  review_id  Int
+  user_id    Int
+  content    String
+  created_at DateTime                     @default(now())
+  updated_at DateTime                     @default(now()) @updatedAt
+  review     business_review              @relation(fields: [review_id], references: [id], onDelete: Cascade)
+  files      business_review_reply_file[]
+
+  @@index([review_id])
+  @@index([user_id])
+  @@index([created_at])
+  @@map("business_review_replies")
+}
+
+model business_review_flag {
+  id          Int             @id @default(autoincrement())
+  review_id   Int
+  user_id     Int
+  reason_text String
+  created_at  DateTime        @default(now())
+  updated_at  DateTime        @default(now()) @updatedAt
+  review      business_review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@unique([review_id, user_id])
+  @@index([review_id])
+  @@index([user_id])
+  @@index([created_at])
+  @@map("business_review_flags")
+}
+
+model business_review_file {
+  id         Int             @id @default(autoincrement())
+  review_id  Int
+  file_url   String
+  file_name  String          @db.VarChar(255)
+  file_size  Int
+  mime_type  String          @db.VarChar(100)
+  created_at DateTime        @default(now())
+  updated_at DateTime        @default(now()) @updatedAt
+  review     business_review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@index([review_id])
+  @@index([created_at])
+  @@map("business_review_files")
+}
+
+model skill {
+  id                      Int                      @id @default(autoincrement())
+  skill_name              String                   @db.VarChar(100)
+  category_id             String?                  @db.VarChar(50)
+  subcategory_id          String?                  @db.VarChar(50)
+  status                  String                   @default("active") @db.VarChar(20)
+  is_custom               Boolean                  @default(false)
+  description             String?
+  created_at              DateTime                 @default(now())
+  updated_at              DateTime                 @default(now()) @updatedAt
+  created_by              Int?
+  updated_by              Int?
+  service_required_skills service_required_skill[]
+  technician_skills       technician_map_skill[]
+
+  @@index([skill_name])
+  @@index([category_id])
+  @@index([subcategory_id])
+  @@index([status])
+  @@index([is_custom])
+  @@index([created_by])
+  @@index([updated_by])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([category_id, subcategory_id])
+  @@index([status, is_custom])
+  @@map("skills")
+}
+
+model technician {
+  id                      Int                             @id @default(autoincrement())
+  business_id             Int
+  profile_picture         String?
+  full_name               String                          @db.VarChar(100)
+  email_address           String                          @db.VarChar(255)
+  phone_number            String                          @db.VarChar(20)
+  status                  String                          @default("active") @db.VarChar(20)
+  joining_date            DateTime?                       @db.Date
+  rating                  Decimal?                        @db.Decimal(3, 2)
+  weekly_salary           Decimal?                        @db.Decimal(10, 2)
+  accept_commission       Boolean                         @default(false)
+  default_commission_rate Decimal?                        @db.Decimal(5, 2)
+  allow_online_booking    Boolean                         @default(true)
+  display_on_website      Boolean                         @default(true)
+  receive_morning_report  Boolean                         @default(true)
+  receive_eod_report      Boolean                         @default(true)
+  w9_form_url             String?
+  notes                   String?
+  created_at              DateTime                        @default(now())
+  updated_at              DateTime                        @default(now()) @updatedAt
+  created_by              Int?
+  updated_by              Int?
+  service_category_ids    Int[]                           @default([])
+  seniority_level         String?                         @db.VarChar(20)
+  rotation_weight         Decimal?                        @default(1.00) @db.Decimal(3, 2)
+  appointment_services    appointment_service[]
+  sales_materials         sales_material[]
+  service_assignments     service_assigned_technician[]
+  service_commissions     service_technician_commission[]
+  block_times             technician_block_time[]
+  technician_skills       technician_map_skill[]
+  business                new_business                    @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  daily_arrivals          technician_daily_arrival[]
+  rotation_groups         rotation_group_technician[]
+  device_tokens           technician_device_token[]
+
+  @@index([business_id])
+  @@index([email_address])
+  @@index([phone_number])
+  @@index([status])
+  @@index([joining_date])
+  @@index([rating])
+  @@index([accept_commission])
+  @@index([default_commission_rate])
+  @@index([allow_online_booking])
+  @@index([display_on_website])
+  @@index([service_category_ids])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@index([seniority_level])
+  @@index([rotation_weight])
+  @@map("technicians")
+}
+
+model technician_map_skill {
+  id                Int        @id @default(autoincrement())
+  technician_id     Int
+  skill_id          Int
+  proficiency       String?    @default("beginner") @db.VarChar(20)
+  years_experience  Int?       @db.SmallInt
+  is_certified      Boolean    @default(false)
+  certification_url String?
+  notes             String?
+  created_at        DateTime   @default(now())
+  updated_at        DateTime   @default(now()) @updatedAt
+  created_by        Int?
+  updated_by        Int?
+  skill             skill      @relation(fields: [skill_id], references: [id], onDelete: Cascade)
+  technician        technician @relation(fields: [technician_id], references: [id], onDelete: Cascade)
+
+  @@unique([technician_id, skill_id])
+  @@index([technician_id])
+  @@index([skill_id])
+  @@index([proficiency])
+  @@index([years_experience])
+  @@index([is_certified])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@map("technician_map_skills")
+}
+
+model technician_block_time {
+  id                    Int          @id @default(autoincrement())
+  business_id           Int
+  technician_id         Int
+  title                 String       @db.VarChar(100)
+  description           String?
+  start_date            DateTime     @db.Date
+  end_date              DateTime?    @db.Date
+  start_time            String?      @db.VarChar(8)
+  end_time              String?      @db.VarChar(8)
+  is_all_day            Boolean      @default(false)
+  is_recurring          Boolean      @default(false)
+  recurrence_type       String?      @db.VarChar(20)
+  recurrence_interval   Int?         @db.SmallInt
+  days_of_week          Json?
+  day_of_month          Int?         @db.SmallInt
+  week_of_month         Int?         @db.SmallInt
+  month_of_year         Int?         @db.SmallInt
+  accept_booking        String       @default("none") @db.VarChar(10)
+  booking_buffer_before Int?         @db.SmallInt
+  booking_buffer_after  Int?         @db.SmallInt
+  priority_level        String       @default("medium") @db.VarChar(10)
+  is_flexible           Boolean      @default(false)
+  color_code            String?      @db.VarChar(7)
+  timezone              String?      @db.VarChar(50)
+  status                String       @default("active") @db.VarChar(20)
+  exception_dates       Json?
+  override_dates        Json?
+  created_at            DateTime     @default(now())
+  updated_at            DateTime     @default(now()) @updatedAt
+  created_by            Int?
+  updated_by            Int?
+  business              new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  technician            technician   @relation(fields: [technician_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([technician_id])
+  @@index([start_date])
+  @@index([end_date])
+  @@index([start_time])
+  @@index([end_time])
+  @@index([is_all_day])
+  @@index([is_recurring])
+  @@index([recurrence_type])
+  @@index([days_of_week])
+  @@index([accept_booking])
+  @@index([priority_level])
+  @@index([status])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([business_id, technician_id])
+  @@index([start_date, end_date])
+  @@index([technician_id, start_date])
+  @@index([is_recurring, recurrence_type])
+  @@map("technician_block_times")
+}
+
+model business_custom_service {
+  id                            Int                              @id @default(autoincrement())
+  business_id                   Int
+  user_id                       Int
+  name                          String                           @db.VarChar(200)
+  description                   String
+  category                      String                           @db.VarChar(100)
+  pricing_type                  String                           @db.VarChar(10)
+  advertised_price              Decimal?                         @db.Decimal(10, 2)
+  real_price                    Decimal?                         @db.Decimal(10, 2)
+  technician_fee_enabled        Boolean                          @default(false)
+  duration                      Int?
+  buffer_time                   Int                              @default(0)
+  preparation_time              Int                              @default(0)
+  max_slots                     Int                              @default(1)
+  is_active                     Boolean                          @default(true)
+  is_addon                      Boolean                          @default(false)
+  allow_technician_commission   Boolean                          @default(false)
+  pay_at_venue                  Boolean                          @default(false)
+  pay_online                    Boolean                          @default(false)
+  has_deposit                   Boolean                          @default(false)
+  deposit_type                  String?                          @db.VarChar(20)
+  deposit_value                 Decimal?                         @db.Decimal(10, 2)
+  has_supply_cost               Boolean                          @default(false)
+  supply_cost_value             Decimal?                         @db.Decimal(10, 2)
+  status                        String                           @default("active") @db.VarChar(20)
+  created_at                    DateTime                         @default(now())
+  updated_at                    DateTime                         @default(now()) @updatedAt
+  created_by                    Int?
+  updated_by                    Int?
+  image_file_name               String?                          @db.VarChar(255)
+  image_mime_type               String?                          @db.VarChar(100)
+  image_size                    Int?
+  image_url                     String?                          @db.VarChar(500)
+  s3_key                        String?                          @db.VarChar(500)
+  allow_booking                 Boolean                          @default(true)
+  hide_pricing                  Boolean                          @default(false)
+  is_featured                   Boolean                          @default(false)
+  appointment_services          appointment_service[]
+  business                      new_business                     @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  combo_service_items           combo_service_item[]
+  coupon_mappings               coupon_map_service[]
+  gift_card_policy_mappings     gift_card_policy_service_map[]
+  gift_card_template_mappings   gift_card_template_service_map[]
+  assigned_technicians          service_assigned_technician[]
+  service_dependencies_as_addon service_dependency[]             @relation("AddonService")
+  service_dependencies_as_base  service_dependency[]             @relation("BaseService")
+  service_favorites             service_favorite[]
+  required_skills               service_required_skill[]
+  technician_commissions        service_technician_commission[]
+  user_carts                    user_cart[]
+  image_generation_logs         service_image_generation_log[]
+  rotation_group_services       rotation_group_service[]
+
+  @@index([business_id])
+  @@index([user_id])
+  @@index([name])
+  @@index([category])
+  @@index([pricing_type])
+  @@index([is_active])
+  @@index([is_addon])
+  @@index([status])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@index([business_id, status])
+  @@index([business_id, is_active])
+  @@index([business_id, category])
+  @@index([has_deposit])
+  @@index([deposit_type])
+  @@index([business_id, has_deposit])
+  @@index([has_supply_cost])
+  @@index([business_id, has_supply_cost])
+  @@index([image_url])
+  @@index([s3_key])
+  @@index([business_id, image_url])
+  @@index([hide_pricing])
+  @@index([allow_booking])
+  @@index([business_id, hide_pricing])
+  @@index([business_id, allow_booking])
+  @@index([business_id, is_featured])
+  @@map("business_custom_services")
+}
+
+model service_required_skill {
+  id           Int                     @id @default(autoincrement())
+  service_id   Int
+  skill_id     Int
+  is_mandatory Boolean                 @default(true)
+  created_at   DateTime                @default(now())
+  updated_at   DateTime                @default(now()) @updatedAt
+  service      business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+  skill        skill                   @relation(fields: [skill_id], references: [id], onDelete: Cascade)
+
+  @@unique([service_id, skill_id])
+  @@index([service_id])
+  @@index([skill_id])
+  @@index([is_mandatory])
+  @@index([created_at])
+  @@map("service_required_skills")
+}
+
+model service_assigned_technician {
+  id            Int                     @id @default(autoincrement())
+  service_id    Int
+  technician_id Int
+  is_primary    Boolean                 @default(false)
+  max_bookings  Int?
+  created_at    DateTime                @default(now())
+  updated_at    DateTime                @default(now()) @updatedAt
+  service       business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+  technician    technician              @relation(fields: [technician_id], references: [id], onDelete: Cascade)
+
+  @@unique([service_id, technician_id])
+  @@index([service_id])
+  @@index([technician_id])
+  @@index([is_primary])
+  @@index([created_at])
+  @@map("service_assigned_technicians")
+}
+
+model service_dependency {
+  id               Int                     @id @default(autoincrement())
+  addon_service_id Int
+  base_service_id  Int
+  is_required      Boolean                 @default(true)
+  created_at       DateTime                @default(now())
+  updated_at       DateTime                @default(now()) @updatedAt
+  addon_service    business_custom_service @relation("AddonService", fields: [addon_service_id], references: [id], onDelete: Cascade)
+  base_service     business_custom_service @relation("BaseService", fields: [base_service_id], references: [id], onDelete: Cascade)
+
+  @@unique([addon_service_id, base_service_id])
+  @@index([addon_service_id])
+  @@index([base_service_id])
+  @@index([is_required])
+  @@index([created_at])
+  @@map("service_dependencies")
+}
+
+model service_technician_commission {
+  id                    Int                     @id @default(autoincrement())
+  service_id            Int
+  technician_id         Int
+  commission_percentage Decimal                 @db.Decimal(5, 2)
+  commission_type       String                  @default("percentage") @db.VarChar(20)
+  fixed_amount          Decimal?                @db.Decimal(10, 2)
+  is_active             Boolean                 @default(true)
+  effective_from        DateTime                @default(now())
+  effective_until       DateTime?
+  created_at            DateTime                @default(now())
+  updated_at            DateTime                @default(now()) @updatedAt
+  service               business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+  technician            technician              @relation(fields: [technician_id], references: [id], onDelete: Cascade)
+
+  @@unique([service_id, technician_id, effective_from])
+  @@index([service_id])
+  @@index([technician_id])
+  @@index([commission_type])
+  @@index([is_active])
+  @@index([effective_from])
+  @@index([effective_until])
+  @@index([created_at])
+  @@map("service_technician_commissions")
+}
+
+model business_category {
+  id            Int                    @id @default(autoincrement())
+  name          String                 @db.VarChar(100)
+  description   String?
+  status        String                 @default("active") @db.VarChar(20)
+  created_at    DateTime               @default(now())
+  updated_at    DateTime               @default(now()) @updatedAt
+  created_by    Int?
+  updated_by    Int?
+  slug          String                 @unique @db.VarChar(120)
+  subcategories business_subcategory[]
+
+  @@index([name])
+  @@index([slug])
+  @@index([status])
+  @@index([created_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@map("business_categories")
+}
+
+model business_subcategory {
+  id                Int                             @id @default(autoincrement())
+  category_id       Int
+  name              String                          @db.VarChar(100)
+  description       String?
+  status            String                          @default("active") @db.VarChar(20)
+  created_at        DateTime                        @default(now())
+  updated_at        DateTime                        @default(now()) @updatedAt
+  created_by        Int?
+  updated_by        Int?
+  slug              String                          @db.VarChar(120)
+  blog_categories   blog_category[]
+  category          business_category               @relation(fields: [category_id], references: [id], onDelete: Cascade)
+  seo_suggestions   seo_suggestion[]
+  service_mappings  service_map_category[]
+  position          subcategory_position?
+  similarity_a      subcategory_similarity_matrix[] @relation("SimilaritySubcategoryA")
+  similarity_b      subcategory_similarity_matrix[] @relation("SimilaritySubcategoryB")
+  user_interactions user_subcategory_interaction[]
+
+  @@unique([category_id, slug])
+  @@index([category_id])
+  @@index([name])
+  @@index([slug])
+  @@index([status])
+  @@index([created_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@map("business_subcategories")
+}
+
+model service_map_category {
+  id             Int                  @id @default(autoincrement())
+  subcategory_id Int
+  name           String               @db.VarChar(100)
+  description    String?
+  status         String               @default("active") @db.VarChar(20)
+  created_at     DateTime             @default(now())
+  updated_at     DateTime             @default(now()) @updatedAt
+  created_by     Int?
+  updated_by     Int?
+  slug           String               @db.VarChar(120)
+  subcategory    business_subcategory @relation(fields: [subcategory_id], references: [id], onDelete: Cascade)
+
+  @@unique([subcategory_id, slug])
+  @@index([subcategory_id])
+  @@index([name])
+  @@index([slug])
+  @@index([status])
+  @@index([created_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@map("service_map_categories")
+}
+
+model appointment {
+  id                       Int                       @id @default(autoincrement())
+  business_id              Int
+  customer_id              Int?
+  is_group_booking         Boolean                   @default(false)
+  status                   String                    @default("pending") @db.VarChar(20)
+  scheduled_date           DateTime                  @db.Date
+  start_time               String                    @db.VarChar(8)
+  end_time                 String                    @db.VarChar(8)
+  payment_status           String                    @default("unpaid") @db.VarChar(20)
+  payment_method           String?                   @db.VarChar(50)
+  pay_at_venue             Boolean                   @default(false)
+  total_amount             Decimal?                  @db.Decimal(10, 2)
+  notes                    String?
+  qr_code_token            String?                   @unique @db.VarChar(255)
+  qr_code_generated_at     DateTime?
+  qr_code_expires_at       DateTime?
+  checked_in_at            DateTime?
+  checked_in_by_user_id    Int?
+  checked_in_by_guest_info Json?
+  check_in_notes           String?
+  subtotal_amount          Decimal?                  @db.Decimal(10, 2)
+  discount_amount          Decimal                   @default(0) @db.Decimal(10, 2)
+  discount_type            String?                   @db.VarChar(20)
+  discount_reason          String?                   @db.VarChar(255)
+  transaction_id           String?                   @db.VarChar(255)
+  payment_provider         String?                   @db.VarChar(50)
+  payment_reference        String?                   @db.VarChar(255)
+  payment_confirmed_at     DateTime?
+  payment_metadata         Json?
+  expires_at               DateTime?
+  combo_metadata           String?
+  turn_value               Decimal?                  @db.Decimal(4, 2)
+  is_special_request       Boolean                   @default(false)
+  chia_turn_assigned_at    DateTime?
+  created_at               DateTime                  @default(now())
+  updated_at               DateTime                  @default(now()) @updatedAt
+  ai_metrics               ai_automation_metric[]
+  participants             appointment_participant[]
+  services                 appointment_service[]
+  business                 new_business              @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  call_logs                business_call_log[]
+  coupon_usages            coupon_usage[]
+  invoices                 invoice?
+  sales_materials          sales_material?
+  qr_checkin_logs          qr_checkin_log[]
+
+  @@index([business_id])
+  @@index([customer_id])
+  @@index([status])
+  @@index([scheduled_date])
+  @@index([payment_status])
+  @@index([is_group_booking])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([business_id, scheduled_date])
+  @@index([business_id, status])
+  @@index([scheduled_date, status])
+  @@index([transaction_id])
+  @@index([payment_provider])
+  @@index([payment_status, status])
+  @@index([expires_at])
+  @@index([qr_code_token])
+  @@index([checked_in_at])
+  @@index([qr_code_expires_at])
+  @@index([business_id, scheduled_date, checked_in_at])
+  @@index([checked_in_by_user_id])
+  @@index([turn_value])
+  @@index([is_special_request])
+  @@index([chia_turn_assigned_at])
+  @@index([scheduled_date, status, turn_value])
+  @@map("appointments")
+}
+
+model appointment_participant {
+  id                           Int                   @id @default(autoincrement())
+  appointment_id               Int
+  user_id                      Int?
+  guest_name                   String?               @db.VarChar(100)
+  guest_email                  String?               @db.VarChar(255)
+  guest_phone                  String?               @db.VarChar(20)
+  participant_type             String                @default("guest") @db.VarChar(10)
+  notes                        String?
+  created_at                   DateTime              @default(now())
+  updated_at                   DateTime              @default(now()) @updatedAt
+  reminder_confirmation_status String?               @default("pending_reconfirmation") @db.VarChar(30)
+  reminder_sent_at             DateTime?
+  appointment                  appointment           @relation(fields: [appointment_id], references: [id], onDelete: Cascade)
+  services                     appointment_service[]
+
+  @@index([appointment_id])
+  @@index([user_id])
+  @@index([guest_email])
+  @@index([guest_phone])
+  @@index([participant_type])
+  @@index([reminder_confirmation_status])
+  @@index([reminder_sent_at])
+  @@index([created_at])
+  @@map("appointment_participants")
+}
+
+model appointment_service {
+  id                 Int                     @id @default(autoincrement())
+  appointment_id     Int
+  participant_id     Int
+  service_id         Int
+  technician_id      Int?
+  is_addon           Boolean                 @default(false)
+  amount             Decimal                 @db.Decimal(10, 2)
+  duration_minutes   Int?
+  service_start_time String                  @db.VarChar(8)
+  service_end_time   String                  @db.VarChar(8)
+  status             String                  @default("scheduled") @db.VarChar(20)
+  notes              String?
+  created_at         DateTime                @default(now())
+  updated_at         DateTime                @default(now()) @updatedAt
+  appointment        appointment             @relation(fields: [appointment_id], references: [id], onDelete: Cascade)
+  participant        appointment_participant @relation(fields: [participant_id], references: [id], onDelete: Cascade)
+  service            business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+  technician         technician?             @relation(fields: [technician_id], references: [id])
+
+  @@index([appointment_id])
+  @@index([participant_id])
+  @@index([service_id])
+  @@index([technician_id])
+  @@index([is_addon])
+  @@index([status])
+  @@index([service_start_time])
+  @@index([service_end_time])
+  @@index([created_at])
+  @@index([appointment_id, participant_id])
+  @@index([service_id, technician_id])
+  @@index([technician_id, service_start_time])
+  @@map("appointment_services")
+}
+
+model coupon {
+  id                      Int                    @id @default(autoincrement())
+  business_id             Int
+  name                    String                 @db.VarChar(200)
+  code                    String                 @db.VarChar(50)
+  description             String?
+  usage_limit             Int?                   @db.SmallInt
+  usage_count             Int                    @default(0)
+  minimum_order_amount    Decimal?               @db.Decimal(10, 2)
+  discount_type           String                 @db.VarChar(20)
+  discount_value          Decimal                @db.Decimal(10, 2)
+  status                  String                 @default("active") @db.VarChar(20)
+  valid_from              DateTime               @db.Date
+  valid_to                DateTime               @db.Date
+  mode                    String                 @default("single") @db.VarChar(20)
+  is_all_day              Boolean                @default(true)
+  start_time              DateTime?              @db.Time(6)
+  end_time                DateTime?              @db.Time(6)
+  time_zone               String                 @default("America/New_York") @db.VarChar(50)
+  recurrence_pattern      String?                @db.VarChar(20)
+  recurrence_frequency    Int?                   @db.SmallInt
+  recurrence_days_of_week String[]               @db.VarChar(20)
+  recurrence_end_type     String?                @db.VarChar(20)
+  recurrence_end_date     DateTime?              @db.Date
+  recurrence_occurrences  Int?
+  metadata                Json?
+  created_at              DateTime               @default(now())
+  updated_at              DateTime               @default(now()) @updatedAt
+  created_by              Int?
+  updated_by              Int?
+  service_mappings        coupon_map_service[]
+  usages                  coupon_usage[]
+  business                new_business           @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  promotional_campaigns   promotional_campaign[]
+  user_notifications      user_notification[]
+
+  @@unique([business_id, code])
+  @@index([business_id])
+  @@index([code])
+  @@index([name])
+  @@index([discount_type])
+  @@index([status])
+  @@index([valid_from])
+  @@index([valid_to])
+  @@index([usage_limit])
+  @@index([usage_count])
+  @@index([minimum_order_amount])
+  @@index([mode])
+  @@index([is_all_day])
+  @@index([start_time])
+  @@index([end_time])
+  @@index([recurrence_pattern])
+  @@index([recurrence_end_date])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@index([business_id, status])
+  @@index([business_id, valid_from, valid_to])
+  @@index([business_id, mode])
+  @@index([business_id, recurrence_pattern])
+  @@index([status, valid_from, valid_to])
+  @@index([discount_type, status])
+  @@map("coupons")
+}
+
+model coupon_map_service {
+  id         Int                     @id @default(autoincrement())
+  coupon_id  Int
+  service_id Int
+  created_at DateTime                @default(now())
+  updated_at DateTime                @default(now()) @updatedAt
+  created_by Int?
+  updated_by Int?
+  coupon     coupon                  @relation(fields: [coupon_id], references: [id], onDelete: Cascade)
+  service    business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+
+  @@unique([coupon_id, service_id])
+  @@index([coupon_id])
+  @@index([service_id])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@map("coupon_map_services")
+}
+
+model coupon_usage {
+  id                      Int                      @id @default(autoincrement())
+  coupon_id               Int
+  business_id             Int
+  appointment_id          Int?
+  user_id                 Int?
+  guest_email             String?                  @db.VarChar(255)
+  guest_phone             String?                  @db.VarChar(20)
+  order_amount            Decimal                  @db.Decimal(10, 2)
+  discount_amount         Decimal                  @db.Decimal(10, 2)
+  final_amount            Decimal                  @db.Decimal(10, 2)
+  usage_date              DateTime                 @default(now())
+  status                  String                   @default("applied") @db.VarChar(20)
+  transaction_id          String?                  @db.VarChar(255)
+  refund_amount           Decimal?                 @db.Decimal(10, 2)
+  refund_date             DateTime?
+  notes                   String?
+  created_at              DateTime                 @default(now())
+  updated_at              DateTime                 @default(now()) @updatedAt
+  usage_history           coupon_usage_history[]
+  appointment             appointment?             @relation(fields: [appointment_id], references: [id])
+  business                new_business             @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  coupon                  coupon                   @relation(fields: [coupon_id], references: [id], onDelete: Cascade)
+  promotional_redemptions promotional_redemption[]
+
+  @@index([coupon_id])
+  @@index([business_id])
+  @@index([appointment_id])
+  @@index([user_id])
+  @@index([guest_email])
+  @@index([guest_phone])
+  @@index([usage_date])
+  @@index([status])
+  @@index([transaction_id])
+  @@index([coupon_id, usage_date])
+  @@index([business_id, usage_date])
+  @@index([user_id, usage_date])
+  @@index([status, usage_date])
+  @@map("coupon_usages")
+}
+
+model coupon_usage_history {
+  id              Int          @id @default(autoincrement())
+  coupon_usage_id Int
+  action          String       @db.VarChar(50)
+  previous_status String?      @db.VarChar(20)
+  new_status      String       @db.VarChar(20)
+  previous_amount Decimal?     @db.Decimal(10, 2)
+  new_amount      Decimal?     @db.Decimal(10, 2)
+  reason          String?
+  performed_by    Int?
+  performed_at    DateTime     @default(now())
+  metadata        Json?
+  created_at      DateTime     @default(now())
+  coupon_usage    coupon_usage @relation(fields: [coupon_usage_id], references: [id], onDelete: Cascade)
+
+  @@index([coupon_usage_id])
+  @@index([action])
+  @@index([performed_by])
+  @@index([performed_at])
+  @@index([new_status])
+  @@index([coupon_usage_id, performed_at])
+  @@index([action, performed_at])
+  @@map("coupon_usage_histories")
+}
+
+model business_combo_service {
+  id                                Int                            @id @default(autoincrement())
+  business_id                       Int
+  user_id                           Int
+  name                              String                         @db.VarChar(200)
+  description                       String
+  advertised_price                  Decimal                        @db.Decimal(10, 2)
+  real_price                        Decimal                        @db.Decimal(10, 2)
+  discount_percentage               Decimal?                       @db.Decimal(5, 2)
+  status                            String                         @default("active") @db.VarChar(20)
+  created_at                        DateTime                       @default(now())
+  updated_at                        DateTime                       @default(now()) @updatedAt
+  created_by                        Int?
+  updated_by                        Int?
+  business                          new_business                   @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  favorites                         combo_service_favorite[]
+  combo_items                       combo_service_item[]
+  gift_card_policy_combo_mappings   gift_card_policy_combo_map[]
+  gift_card_template_combo_mappings gift_card_template_combo_map[]
+  user_carts                        user_cart[]
+
+  @@index([business_id])
+  @@index([user_id])
+  @@index([name])
+  @@index([status])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([created_by])
+  @@index([updated_by])
+  @@index([business_id, status])
+  @@map("business_combo_services")
+}
+
+model combo_service_item {
+  id               Int                     @id @default(autoincrement())
+  combo_service_id Int
+  service_id       Int
+  sort_order       Int                     @default(0)
+  created_at       DateTime                @default(now())
+  updated_at       DateTime                @default(now()) @updatedAt
+  combo_service    business_combo_service  @relation(fields: [combo_service_id], references: [id], onDelete: Cascade)
+  service          business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+
+  @@unique([combo_service_id, service_id])
+  @@index([combo_service_id])
+  @@index([service_id])
+  @@index([sort_order])
+  @@index([created_at])
+  @@map("combo_service_items")
+}
+
+model user_cart {
+  id               Int                      @id @default(autoincrement())
+  user_id          Int
+  business_id      Int
+  item_type        String                   @db.VarChar(20)
+  service_id       Int?
+  combo_service_id Int?
+  quantity         Int                      @default(1)
+  notes            String?
+  created_at       DateTime                 @default(now())
+  updated_at       DateTime                 @default(now()) @updatedAt
+  business         new_business             @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  combo_service    business_combo_service?  @relation(fields: [combo_service_id], references: [id], onDelete: Cascade)
+  service          business_custom_service? @relation(fields: [service_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, business_id, item_type, service_id, combo_service_id])
+  @@index([user_id])
+  @@index([business_id])
+  @@index([item_type])
+  @@index([service_id])
+  @@index([combo_service_id])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([user_id, business_id])
+  @@index([business_id, item_type])
+  @@map("user_carts")
+}
+
+model business_setup {
+  id            Int              @id @default(autoincrement())
+  business_id   Int?             @unique
+  business_name String?
+  auth_token    String?
+  tpn           String?
+  setup_at      DateTime?
+  created_at    DateTime         @default(now())
+  updated_at    DateTime         @default(now()) @updatedAt
+  payments      create_payment[]
+}
+
+model create_payment {
+  id                       Int            @id @default(autoincrement())
+  setup_id                 Int
+  business_id              Int
+  amount                   String
+  customer_name            String
+  customer_email           String
+  customer_mobile          String?
+  description              String?
+  return_url               String?
+  failure_url              String?
+  cancel_url               String?
+  merchant_name            String?
+  logo_url                 String?
+  theme_color              String?
+  pay_now_button_text      String?
+  button_color             String?
+  cancel_button_text       String?
+  disclaimer               String?
+  information              String?
+  payment_url              String?
+  transaction_reference_id String?
+  coupon_code              String?        @db.VarChar(50)
+  original_amount          String?
+  discount_amount          String?
+  coupon_validated         Boolean?       @default(false)
+  is_deposit_payment       Boolean?       @default(false)
+  deposit_amount           String?
+  full_service_amount      String?
+  remaining_amount         String?
+  deposit_services         String?
+  service_ids              String?
+  combo_ids                String?
+  participants             Int?           @default(1)
+  combo_metadata           String?
+  service_breakdown        String?
+  participant_details      String?
+  created_at               DateTime       @default(now())
+  updated_at               DateTime       @updatedAt
+  business_setup           business_setup @relation(fields: [setup_id], references: [id], onDelete: Cascade)
+
+  @@map("create_payments")
+}
+
+model invoice {
+  id                    Int          @id @default(autoincrement())
+  appointment_id        Int          @unique
+  business_id           Int
+  invoice_number        String       @unique @db.VarChar(50)
+  invoice_date          DateTime     @default(now())
+  customer_id           Int?
+  customer_name         String       @db.VarChar(100)
+  customer_email        String?      @db.VarChar(255)
+  customer_phone        String?      @db.VarChar(20)
+  business_name         String       @db.VarChar(200)
+  business_email        String       @db.VarChar(255)
+  business_phone        String       @db.VarChar(20)
+  business_address      String
+  business_logo_url     String?
+  subtotal_amount       Decimal      @db.Decimal(10, 2)
+  discount_amount       Decimal      @default(0) @db.Decimal(10, 2)
+  total_amount          Decimal      @db.Decimal(10, 2)
+  payment_method        String       @db.VarChar(50)
+  transaction_id        String?      @db.VarChar(255)
+  payment_date          DateTime?
+  pdf_file_path         String?      @db.VarChar(500)
+  pdf_file_size         Int?
+  pdf_generated_at      DateTime?
+  coupon_code           String?      @db.VarChar(50)
+  coupon_discount_type  String?      @db.VarChar(20)
+  coupon_discount_value Decimal?     @db.Decimal(10, 2)
+  status                String       @default("pending") @db.VarChar(20)
+  generation_attempts   Int          @default(0)
+  last_generation_error String?
+  created_at            DateTime     @default(now())
+  updated_at            DateTime     @default(now()) @updatedAt
+  appointment           appointment  @relation(fields: [appointment_id], references: [id], onDelete: Cascade)
+  business              new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([appointment_id])
+  @@index([business_id])
+  @@index([invoice_number])
+  @@index([customer_id])
+  @@index([customer_email])
+  @@index([invoice_date])
+  @@index([status])
+  @@index([pdf_generated_at])
+  @@index([business_id, invoice_date])
+  @@index([business_id, status])
+  @@index([customer_id, invoice_date])
+  @@map("invoices")
+}
+
+model payment_transaction {
+  id                       Int           @id @default(autoincrement())
+  transaction_id           String?       @unique
+  transaction_reference_id String?
+  amount                   Int
+  card_type                String?
+  card_last_4_digit        String?
+  response_approval_code   String?
+  response_message         String?
+  response_code            String?
+  status                   String
+  payment_url              String?
+  business_id              Int?
+  created_at               DateTime      @default(now())
+  updated_at               DateTime      @updatedAt
+  business                 new_business? @relation(fields: [business_id], references: [id])
+
+  @@index([transaction_id])
+  @@index([transaction_reference_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([business_id])
+  @@map("payment_transactions")
+}
+
+model business_billing_info {
+  id                Int      @id @default(autoincrement())
+  user_id           Int
+  firstName         String?
+  lastName          String?
+  email             String?
+  address           String
+  billingType       String?
+  business_id       Int?
+  stripe_customer_id String?
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  @@index([business_id])
+  @@index([stripe_customer_id])
+}
+
+model business_claim {
+  id                   Int          @id @default(autoincrement())
+  business_id          Int
+  claimant_user_id     Int
+  w9_form_url          String?
+  w9_form_filename     String?
+  claim_reason         String
+  contact_email        String       @db.VarChar(255)
+  contact_phone        String?      @db.VarChar(20)
+  status               String       @default("pending") @db.VarChar(20)
+  admin_notes          String?
+  reviewed_by          Int?
+  reviewed_at          DateTime?
+  approved_at          DateTime?
+  rejected_at          DateTime?
+  rejection_reason     String?
+  ai_validation_result String?
+  ai_confidence_score  Float?
+  ai_recommendation    String?      @db.VarChar(20)
+  ai_extracted_data            String?
+  verification_document_type   String?      @db.VarChar(50)
+  created_at                   DateTime     @default(now())
+  updated_at                   DateTime     @default(now()) @updatedAt
+  business                     new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@unique([business_id, claimant_user_id])
+  @@index([business_id])
+  @@index([claimant_user_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([reviewed_at])
+  @@index([reviewed_by])
+  @@map("business_claims")
+}
+
+model subcategory_position {
+  id             Int                  @id @default(autoincrement())
+  subcategory_id Int                  @unique
+  position_value Float
+  weight         Float                @default(1.0)
+  description    String?
+  version        Int                  @default(1)
+  is_active      Boolean              @default(true)
+  created_at     DateTime             @default(now())
+  updated_at     DateTime             @default(now()) @updatedAt
+  created_by     Int?
+  updated_by     Int?
+  subcategory    business_subcategory @relation(fields: [subcategory_id], references: [id], onDelete: Cascade)
+
+  @@index([subcategory_id])
+  @@index([position_value])
+  @@index([is_active])
+  @@index([version])
+  @@index([created_at])
+  @@map("subcategory_positions")
+}
+
+model user_subcategory_interaction {
+  id                   Int                  @id @default(autoincrement())
+  user_id              Int
+  subcategory_id       Int
+  interaction_type     String               @db.VarChar(20)
+  interaction_weight   Float                @default(1.0)
+  session_id           String?              @db.VarChar(100)
+  business_id          Int?
+  interaction_context  String?              @db.VarChar(50)
+  interaction_duration Int?
+  device_type          String?              @db.VarChar(20)
+  created_at           DateTime             @default(now())
+  updated_at           DateTime             @default(now()) @updatedAt
+  business             new_business?        @relation(fields: [business_id], references: [id])
+  subcategory          business_subcategory @relation(fields: [subcategory_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([subcategory_id])
+  @@index([interaction_type])
+  @@index([created_at])
+  @@index([user_id, subcategory_id])
+  @@index([user_id, interaction_type])
+  @@index([user_id, created_at])
+  @@index([subcategory_id, interaction_type])
+  @@index([business_id, subcategory_id])
+  @@map("user_subcategory_interactions")
+}
+
+model user_recommendation_log {
+  id                        Int      @id @default(autoincrement())
+  user_id                   Int
+  recommended_subcategories String
+  algorithm_version         String   @db.VarChar(50)
+  mean_position             Float?
+  total_interactions        Int      @default(0)
+  recommendation_context    String?  @db.VarChar(50)
+  session_id                String?  @db.VarChar(100)
+  clicked_recommendations   String?
+  conversion_rate           Float?
+  created_at                DateTime @default(now())
+  updated_at                DateTime @default(now()) @updatedAt
+
+  @@index([user_id])
+  @@index([algorithm_version])
+  @@index([created_at])
+  @@index([user_id, created_at])
+  @@index([recommendation_context])
+  @@index([conversion_rate])
+  @@map("user_recommendation_logs")
+}
+
+model subcategory_similarity_matrix {
+  id                 Int                  @id @default(autoincrement())
+  subcategory_a_id   Int
+  subcategory_b_id   Int
+  similarity_score   Float
+  calculation_method String               @db.VarChar(50)
+  is_bidirectional   Boolean              @default(true)
+  version            Int                  @default(1)
+  sample_size        Int?
+  confidence_score   Float?
+  created_at         DateTime             @default(now())
+  updated_at         DateTime             @default(now()) @updatedAt
+  subcategory_a      business_subcategory @relation("SimilaritySubcategoryA", fields: [subcategory_a_id], references: [id], onDelete: Cascade)
+  subcategory_b      business_subcategory @relation("SimilaritySubcategoryB", fields: [subcategory_b_id], references: [id], onDelete: Cascade)
+
+  @@unique([subcategory_a_id, subcategory_b_id, calculation_method])
+  @@index([subcategory_a_id])
+  @@index([subcategory_b_id])
+  @@index([similarity_score])
+  @@index([calculation_method])
+  @@index([version])
+  @@index([created_at])
+  @@map("subcategory_similarity_matrices")
+}
+
+model recommendation_performance {
+  id                    Int      @id @default(autoincrement())
+  algorithm_name        String   @db.VarChar(50)
+  version               String   @db.VarChar(20)
+  total_recommendations Int      @default(0)
+  total_clicks          Int      @default(0)
+  total_conversions     Int      @default(0)
+  click_through_rate    Float?
+  conversion_rate       Float?
+  avg_position_clicked  Float?
+  performance_period    String   @db.VarChar(20)
+  date_period           DateTime @db.Date
+  user_segment          String?  @db.VarChar(50)
+  created_at            DateTime @default(now())
+  updated_at            DateTime @default(now()) @updatedAt
+
+  @@unique([algorithm_name, version, performance_period, date_period, user_segment])
+  @@index([algorithm_name])
+  @@index([version])
+  @@index([date_period])
+  @@index([performance_period])
+  @@index([click_through_rate])
+  @@index([conversion_rate])
+  @@index([user_segment])
+  @@map("recommendation_performances")
+}
+
+model business_view {
+  id                    Int          @id @default(autoincrement())
+  business_id           Int
+  user_id               Int?
+  session_id            String?      @db.VarChar(255)
+  ip_address            String?      @db.Inet
+  user_agent            String?
+  referrer_url          String?
+  view_duration_seconds Int?
+  page_type             String?      @default("listing") @db.VarChar(50)
+  device_type           String?      @db.VarChar(20)
+  browser_name          String?      @db.VarChar(50)
+  os_name               String?      @db.VarChar(50)
+  country_code          String?      @db.VarChar(2)
+  city                  String?      @db.VarChar(100)
+  created_at            DateTime     @default(now())
+  updated_at            DateTime     @default(now()) @updatedAt
+  business              new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([user_id])
+  @@index([session_id])
+  @@index([ip_address])
+  @@index([page_type])
+  @@index([device_type])
+  @@index([country_code])
+  @@index([created_at])
+  @@index([business_id, created_at])
+  @@index([user_id, created_at])
+  @@index([session_id, created_at])
+  @@map("business_views")
+}
+
+model business_interaction {
+  id          Int          @id @default(autoincrement())
+  business_id Int
+  user_id     Int?
+  ip_address  String?      @db.VarChar(45)
+  action_type String       @default("unknown") @db.VarChar(50)
+  metadata    Json?
+  referrer    String?      @db.VarChar(500)
+  user_agent  String?
+  created_at  DateTime     @default(now())
+  business    new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([user_id])
+  @@index([action_type])
+  @@index([created_at])
+  @@index([ip_address])
+  @@map("business_interactions")
+}
+
+model business_like {
+  id          Int          @id @default(autoincrement())
+  business_id Int
+  user_id     Int
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @default(now()) @updatedAt
+  business    new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@unique([business_id, user_id])
+  @@index([business_id])
+  @@index([user_id])
+  @@index([created_at])
+  @@index([business_id, created_at])
+  @@index([user_id, created_at])
+  @@map("business_likes")
+}
+
+model business_bookmark {
+  id          Int          @id @default(autoincrement())
+  business_id Int
+  user_id     Int
+  notes       String?
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @default(now()) @updatedAt
+  business    new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@unique([business_id, user_id])
+  @@index([business_id])
+  @@index([user_id])
+  @@index([created_at])
+  @@index([business_id, created_at])
+  @@index([user_id, created_at])
+  @@map("business_bookmarks")
+}
+
+model business_review_reply_file {
+  id         Int                   @id @default(autoincrement())
+  reply_id   Int
+  file_url   String
+  file_name  String                @db.VarChar(255)
+  file_size  Int
+  mime_type  String                @db.VarChar(100)
+  created_at DateTime              @default(now())
+  updated_at DateTime              @default(now()) @updatedAt
+  reply      business_review_reply @relation(fields: [reply_id], references: [id], onDelete: Cascade)
+
+  @@index([reply_id])
+  @@index([created_at])
+  @@index([file_size])
+  @@map("business_review_reply_files")
+}
+
+model business_review_like {
+  id          Int             @id @default(autoincrement())
+  review_id   Int
+  user_id     Int
+  business_id Int
+  is_like     Boolean         @default(true)
+  created_at  DateTime        @default(now())
+  updated_at  DateTime        @default(now()) @updatedAt
+  business    new_business    @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  review      business_review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@unique([review_id, user_id])
+  @@index([review_id])
+  @@index([user_id])
+  @@index([business_id])
+  @@index([is_like])
+  @@index([created_at])
+  @@map("business_review_likes")
+}
+
+model blog_category {
+  id             Int                  @id @default(autoincrement())
+  name           String               @db.VarChar(100)
+  description    String?
+  subcategory_id Int
+  created_at     DateTime             @default(now())
+  updated_at     DateTime             @default(now()) @updatedAt
+  subcategory    business_subcategory @relation(fields: [subcategory_id], references: [id], onDelete: Cascade)
+  blogs          blogs_table[]
+
+  @@index([name])
+  @@index([subcategory_id])
+  @@index([created_at])
+  @@index([updated_at])
+  @@map("blog_categories")
+}
+
+model blogs_table {
+  id               Int             @id @default(autoincrement())
+  article_id       Int             @unique
+  title            String?         @db.VarChar(255)
+  url              String?         @db.VarChar(500)
+  generated_image  Boolean         @default(false)
+  status           String          @default("draft") @db.VarChar(20)
+  content          String?
+  content_s3_url   String?         @db.VarChar(500)
+  thumbnail_image  String?         @db.VarChar(500)
+  blog_category_id Int?
+  business_id      Int?
+  seo_tags         Json?
+  scheduled_at     DateTime?
+  published_at     DateTime?
+  created_at       DateTime        @default(now())
+  updated_at       DateTime        @default(now()) @updatedAt
+  deleted_at       DateTime?
+  blog_bookmarks   blog_bookmark[]
+  blog_likes       blog_like[]
+  blog_reviews     blog_review[]
+  blog_views       blog_view[]
+  blog_category    blog_category?  @relation(fields: [blog_category_id], references: [id])
+  business         new_business?   @relation(fields: [business_id], references: [id])
+
+  @@index([article_id])
+  @@index([created_at])
+  @@index([deleted_at])
+  @@index([title])
+  @@index([generated_image])
+  @@index([status])
+  @@index([blog_category_id])
+  @@index([business_id])
+  @@index([scheduled_at])
+  @@index([published_at])
+  @@index([status, scheduled_at])
+  @@index([business_id, status])
+  @@map("blogs_table")
+}
+
+model blog_review {
+  id          Int                 @id @default(autoincrement())
+  blog_id     Int
+  user_id     Int?
+  guest_name  String?             @db.VarChar(100)
+  guest_email String?             @db.VarChar(255)
+  rating      Int                 @db.SmallInt
+  review_text String?
+  is_verified Boolean             @default(false)
+  status      String              @default("pending") @db.VarChar(20)
+  ip_address  String?             @db.VarChar(45)
+  user_agent  String?
+  created_at  DateTime            @default(now())
+  updated_at  DateTime            @default(now()) @updatedAt
+  deleted_at  DateTime?
+  files       blog_review_file[]
+  likes       blog_review_like[]
+  replies     blog_review_reply[]
+  blog        blogs_table         @relation(fields: [blog_id], references: [id], onDelete: Cascade)
+
+  @@index([blog_id])
+  @@index([user_id])
+  @@index([rating])
+  @@index([status])
+  @@index([created_at])
+  @@index([is_verified])
+  @@index([blog_id, status])
+  @@index([blog_id, rating])
+  @@map("blog_reviews")
+}
+
+model blog_review_reply {
+  id          Int                      @id @default(autoincrement())
+  review_id   Int
+  user_id     Int?
+  guest_name  String?                  @db.VarChar(100)
+  guest_email String?                  @db.VarChar(255)
+  reply_text  String
+  status      String                   @default("pending") @db.VarChar(20)
+  ip_address  String?                  @db.VarChar(45)
+  user_agent  String?
+  created_at  DateTime                 @default(now())
+  updated_at  DateTime                 @default(now()) @updatedAt
+  deleted_at  DateTime?
+  review      blog_review              @relation(fields: [review_id], references: [id], onDelete: Cascade)
+  files       blog_review_reply_file[]
+
+  @@index([review_id])
+  @@index([user_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([review_id, status])
+  @@map("blog_review_replies")
+}
+
+model blog_review_file {
+  id         Int         @id @default(autoincrement())
+  review_id  Int
+  file_url   String
+  file_name  String      @db.VarChar(255)
+  file_size  Int
+  mime_type  String      @db.VarChar(100)
+  created_at DateTime    @default(now())
+  updated_at DateTime    @default(now()) @updatedAt
+  review     blog_review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@index([review_id])
+  @@index([created_at])
+  @@index([file_size])
+  @@map("blog_review_files")
+}
+
+model blog_review_reply_file {
+  id         Int               @id @default(autoincrement())
+  reply_id   Int
+  file_url   String
+  file_name  String            @db.VarChar(255)
+  file_size  Int
+  mime_type  String            @db.VarChar(100)
+  created_at DateTime          @default(now())
+  updated_at DateTime          @default(now()) @updatedAt
+  reply      blog_review_reply @relation(fields: [reply_id], references: [id], onDelete: Cascade)
+
+  @@index([reply_id])
+  @@index([created_at])
+  @@index([file_size])
+  @@map("blog_review_reply_files")
+}
+
+model blog_review_like {
+  id         Int         @id @default(autoincrement())
+  review_id  Int
+  user_id    Int?
+  ip_address String?     @db.VarChar(45)
+  is_like    Boolean     @default(true)
+  created_at DateTime    @default(now())
+  updated_at DateTime    @default(now()) @updatedAt
+  review     blog_review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@unique([review_id, user_id])
+  @@unique([review_id, ip_address])
+  @@index([review_id])
+  @@index([user_id])
+  @@index([ip_address])
+  @@index([is_like])
+  @@index([created_at])
+  @@index([review_id, is_like])
+  @@index([user_id, created_at])
+  @@map("blog_review_likes")
+}
+
+model blog_like {
+  id         Int         @id @default(autoincrement())
+  blog_id    Int
+  user_id    Int?
+  ip_address String?     @db.VarChar(45)
+  created_at DateTime    @default(now())
+  blog       blogs_table @relation(fields: [blog_id], references: [id], onDelete: Cascade)
+
+  @@unique([blog_id, user_id])
+  @@unique([blog_id, ip_address])
+  @@index([blog_id])
+  @@index([user_id])
+  @@index([created_at])
+  @@map("blog_likes")
+}
+
+model blog_bookmark {
+  id         Int         @id @default(autoincrement())
+  blog_id    Int
+  user_id    Int?
+  ip_address String?     @db.VarChar(45)
+  notes      String?
+  created_at DateTime    @default(now())
+  updated_at DateTime    @default(now()) @updatedAt
+  blog       blogs_table @relation(fields: [blog_id], references: [id], onDelete: Cascade)
+
+  @@unique([blog_id, user_id])
+  @@unique([blog_id, ip_address])
+  @@index([blog_id])
+  @@index([user_id])
+  @@index([created_at])
+  @@map("blog_bookmarks")
+}
+
+model blog_view {
+  id                    Int         @id @default(autoincrement())
+  blog_id               Int
+  user_id               Int?
+  session_id            String?     @db.VarChar(255)
+  ip_address            String?     @db.VarChar(45)
+  user_agent            String?
+  referrer_url          String?
+  view_duration_seconds Int?
+  device_type           String?     @db.VarChar(20)
+  browser_name          String?     @db.VarChar(50)
+  os_name               String?     @db.VarChar(50)
+  country_code          String?     @db.VarChar(2)
+  city                  String?     @db.VarChar(100)
+  created_at            DateTime    @default(now())
+  blog                  blogs_table @relation(fields: [blog_id], references: [id], onDelete: Cascade)
+
+  @@index([blog_id])
+  @@index([user_id])
+  @@index([session_id])
+  @@index([ip_address])
+  @@index([device_type])
+  @@index([country_code])
+  @@index([created_at])
+  @@index([blog_id, created_at])
+  @@index([user_id, created_at])
+  @@map("blog_views")
+}
+
+model template {
+  id           Int                 @id @default(autoincrement())
+  name         String              @db.VarChar(255)
+  description  String?
+  type         String              @db.VarChar(20)
+  business_id  Int?
+  is_global    Boolean             @default(false)
+  is_active    Boolean             @default(true)
+  subject      String?             @db.VarChar(500)
+  html_content String?
+  text_content String?
+  sms_content  String?
+  created_by   Int?
+  updated_by   Int?
+  created_at   DateTime            @default(now())
+  updated_at   DateTime            @default(now()) @updatedAt
+  triggers     template_trigger[]
+  variables    template_variable[]
+  business     new_business?       @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([type])
+  @@index([is_active])
+  @@index([is_global])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([name])
+  @@index([business_id, type])
+  @@index([business_id, is_active])
+  @@map("templates")
+}
+
+model template_variable {
+  id            Int      @id @default(autoincrement())
+  template_id   Int
+  variable_name String   @db.VarChar(100)
+  variable_key  String   @db.VarChar(50)
+  data_type     String   @db.VarChar(20)
+  default_value String?
+  is_required   Boolean  @default(false)
+  description   String?
+  created_at    DateTime @default(now())
+  updated_at    DateTime @default(now()) @updatedAt
+  template      template @relation(fields: [template_id], references: [id], onDelete: Cascade)
+
+  @@unique([template_id, variable_key])
+  @@index([template_id])
+  @@index([variable_key])
+  @@index([is_required])
+  @@index([data_type])
+  @@map("template_variables")
+}
+
+model template_trigger {
+  id            Int           @id @default(autoincrement())
+  template_id   Int
+  business_id   Int?
+  trigger_name  String        @db.VarChar(100)
+  trigger_event String        @db.VarChar(50)
+  conditions    Json?
+  priority      Int           @default(1)
+  is_active     Boolean       @default(true)
+  delay_minutes Int?
+  created_at    DateTime      @default(now())
+  updated_at    DateTime      @default(now()) @updatedAt
+  business      new_business? @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  template      template      @relation(fields: [template_id], references: [id], onDelete: Cascade)
+
+  @@index([template_id])
+  @@index([business_id])
+  @@index([trigger_event])
+  @@index([is_active])
+  @@index([priority])
+  @@index([business_id, trigger_event])
+  @@index([template_id, is_active])
+  @@map("template_triggers")
+}
+
+model user {
+  id                 Int                      @id @default(autoincrement())
+  firstName          String?                  @db.VarChar(100)
+  lastName           String?                  @db.VarChar(100)
+  userName           String?                  @unique @db.VarChar(100)
+  email              String?                  @unique @db.VarChar(255)
+  phoneNumber        String                   @unique @db.VarChar(20)
+  birthDay           DateTime?                @db.Date
+  profilePicture     String?
+  address            String?
+  bio                String?
+  gender             String?                  @db.VarChar(20)
+  status             String                   @default("active") @db.VarChar(20)
+  role               String                   @default("general") @db.VarChar(20)
+  emailVerified      Boolean                  @default(false)
+  phoneVerified      Boolean                  @default(true)
+  lastLoginAt        DateTime?
+  metadata           Json?
+  created_at         DateTime                 @default(now())
+  updated_at         DateTime                 @default(now()) @updatedAt
+  call_logs          business_call_log[]
+  business_customers business_customer[]
+  voicemail_logs     business_voicemail_log[]
+  user_notifications user_notification[]
+  sessions           user_session[]
+  qr_checkin_logs    qr_checkin_log[]
+  device_tokens      user_device_token[]
+
+  @@index([phoneNumber])
+  @@index([email])
+  @@index([status])
+  @@index([role])
+  @@index([emailVerified])
+  @@index([phoneVerified])
+  @@index([gender])
+  @@index([created_at])
+  @@map("users")
+}
+
+model business_customer {
+  id                 Int          @id @default(autoincrement())
+  business_id        Int
+  user_id            Int
+  customer_type      String       @default("registered") @db.VarChar(20)
+  notes              String?
+  tags               Json?
+  acquisition_source String?      @default("website") @db.VarChar(30)
+  created_at         DateTime     @default(now())
+  updated_at         DateTime     @default(now()) @updatedAt
+  created_by         Int?
+  updated_by         Int?
+  business           new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  user               user         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([business_id, user_id])
+  @@index([business_id])
+  @@index([user_id])
+  @@index([customer_type])
+  @@index([acquisition_source])
+  @@index([created_at])
+  @@index([business_id, customer_type])
+  @@index([user_id, customer_type])
+  @@map("business_customers")
+}
+
+model user_otp {
+  id          Int      @id @default(autoincrement())
+  phoneNumber String   @db.VarChar(20)
+  otp         String   @db.VarChar(10)
+  otpType     String   @db.VarChar(20)
+  expiresAt   DateTime
+  isUsed      Boolean  @default(false)
+  attempts    Int      @default(0)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+
+  @@index([phoneNumber])
+  @@index([otp])
+  @@index([otpType])
+  @@index([expiresAt])
+  @@index([isUsed])
+  @@index([created_at])
+  @@map("user_otps")
+}
+
+model user_session {
+  id               String   @id @default(uuid())
+  userId           Int
+  accessToken      String   @unique
+  refreshToken     String   @unique
+  deviceInfo       String?
+  ipAddress        String?  @db.VarChar(45)
+  userAgent        String?
+  isActive         Boolean  @default(true)
+  expiresAt        DateTime
+  refreshExpiresAt DateTime
+  created_at       DateTime @default(now())
+  updated_at       DateTime @default(now()) @updatedAt
+  user             user     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([accessToken])
+  @@index([refreshToken])
+  @@index([isActive])
+  @@index([expiresAt])
+  @@index([created_at])
+  @@map("user_sessions")
+}
+
+model business_gallery {
+  id                 Int           @id @default(autoincrement())
+  business_id        Int?
+  image_url          String        @db.VarChar(500)
+  image_title        String?       @db.VarChar(255)
+  image_description  String?
+  image_alt_text     String?       @db.VarChar(255)
+  image_size         Int?
+  mime_type          String?       @db.VarChar(100)
+  file_name          String?       @db.VarChar(255)
+  display_order      Int?          @default(0)
+  category_folder    String?       @db.VarChar(120)
+  subcategory_folder String?       @db.VarChar(120)
+  s3_key             String?       @db.VarChar(500)
+  is_featured        Boolean       @default(false)
+  is_active          Boolean       @default(true)
+  created_at         DateTime      @default(now())
+  updated_at         DateTime      @default(now()) @updatedAt
+  business           new_business? @relation(fields: [business_id], references: [id])
+
+  @@index([business_id])
+  @@index([display_order])
+  @@index([is_featured])
+  @@index([is_active])
+  @@index([category_folder])
+  @@index([subcategory_folder])
+  @@index([created_at])
+  @@index([business_id, is_active])
+  @@index([business_id, display_order])
+  @@map("business_gallery")
+}
+
+model theme1_cms_gallery {
+  id              Int          @id @default(autoincrement())
+  business_id     Int
+  banner_heading  String       @db.VarChar(2000)
+  banner_body     String       @db.VarChar(2000)
+  video_url       String?
+  video_file_name String?      @db.VarChar(255)
+  video_size      Int?
+  video_mime_type String?      @db.VarChar(100)
+  video_duration  Int?
+  s3_key          String?      @db.VarChar(500)
+  is_active       Boolean      @default(true)
+  display_order   Int          @default(1)
+  created_at      DateTime     @default(now())
+  updated_at      DateTime     @default(now()) @updatedAt
+  created_by      Int?
+  updated_by      Int?
+  business        new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([is_active])
+  @@index([display_order])
+  @@index([created_at])
+  @@index([business_id, is_active])
+  @@index([business_id, display_order])
+  @@map("theme1_cms_gallery")
+}
+
+model theme1_cms_about_us {
+  id            Int          @id @default(autoincrement())
+  business_id   Int          @unique
+  about_us_text String
+  is_active     Boolean      @default(true)
+  created_at    DateTime     @default(now())
+  updated_at    DateTime     @default(now()) @updatedAt
+  created_by    Int?
+  updated_by    Int?
+  business      new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([is_active])
+  @@index([created_at])
+  @@index([business_id, is_active])
+  @@map("theme1_cms_about_us")
+}
+
+model blog_banner_system {
+  id                     Int          @id @default(autoincrement())
+  business_id            Int
+  banner_text            String       @db.VarChar(2000)
+  banner_description     String       @db.VarChar(2000)
+  banner_image_url       String?
+  banner_image_file_name String?      @db.VarChar(255)
+  banner_image_size      Int?
+  banner_image_mime_type String?      @db.VarChar(100)
+  page_title             String       @db.VarChar(2000)
+  page_description       String       @db.VarChar(2000)
+  s3_key                 String?      @db.VarChar(255)
+  is_active              Boolean      @default(true)
+  display_order          Int          @default(1)
+  created_at             DateTime     @default(now())
+  updated_at             DateTime     @default(now()) @updatedAt
+  created_by             Int?
+  updated_by             Int?
+  business               new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([is_active])
+  @@index([display_order])
+  @@index([created_at])
+  @@index([business_id, is_active])
+  @@index([business_id, display_order])
+  @@map("blog_banner_system")
+}
+
+model service_banner_system {
+  id                     Int          @id @default(autoincrement())
+  business_id            Int
+  banner_text            String       @db.VarChar(2000)
+  banner_description     String       @db.VarChar(2000)
+  banner_image_url       String?
+  banner_image_file_name String?      @db.VarChar(255)
+  banner_image_size      Int?
+  banner_image_mime_type String?      @db.VarChar(100)
+  page_title             String       @db.VarChar(2000)
+  page_description       String       @db.VarChar(2000)
+  s3_key                 String?      @db.VarChar(255)
+  is_active              Boolean      @default(true)
+  display_order          Int          @default(1)
+  created_at             DateTime     @default(now())
+  updated_at             DateTime     @default(now()) @updatedAt
+  created_by             Int?
+  updated_by             Int?
+  business               new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([is_active])
+  @@index([display_order])
+  @@index([created_at])
+  @@index([business_id, is_active])
+  @@index([business_id, display_order])
+  @@map("service_banner_system")
+}
+
+model homepage_banner_system {
+  id                      Int          @id @default(autoincrement())
+  business_id             Int
+  banner_image_url        String?
+  banner_image_file_name  String?      @db.VarChar(255)
+  banner_image_size       Int?
+  banner_image_mime_type  String?      @db.VarChar(100)
+  banner_text             String?      @db.VarChar(2000)
+  banner_description      String?      @db.VarChar(2000)
+  service_title           String?      @db.VarChar(2000)
+  service_description     String?      @db.VarChar(2000)
+  technician_title        String?      @db.VarChar(2000)
+  technician_description  String?      @db.VarChar(2000)
+  combo_title             String?      @db.VarChar(2000)
+  combo_description       String?      @db.VarChar(2000)
+  testimonial_title       String?      @db.VarChar(2000)
+  testimonial_description String?      @db.VarChar(2000)
+  blog_title              String?      @db.VarChar(2000)
+  blog_description        String?      @db.VarChar(2000)
+  s3_key                  String?
+  is_active               Boolean      @default(true)
+  created_at              DateTime     @default(now())
+  updated_at              DateTime     @default(now()) @updatedAt
+  created_by              Int?
+  updated_by              Int?
+  business                new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([is_active])
+  @@index([created_at])
+  @@index([business_id, is_active])
+  @@map("homepage_banner_system")
+}
+
+model career_page_cms {
+  id                     Int          @id @default(autoincrement())
+  business_id            Int
+  page_title             String       @db.VarChar(2000)
+  page_description       String       @db.VarChar(2000)
+  banner_image_url       String?
+  banner_image_file_name String?      @db.VarChar(255)
+  banner_image_size      Int?
+  banner_image_mime_type String?      @db.VarChar(100)
+  hiring_html            String?
+  s3_key                 String?      @db.VarChar(500)
+  is_active              Boolean      @default(true)
+  created_at             DateTime     @default(now())
+  updated_at             DateTime     @default(now()) @updatedAt
+  created_by             Int?
+  updated_by             Int?
+  business               new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([is_active])
+  @@index([created_at])
+  @@index([business_id, is_active])
+  @@map("career_page_cms")
+}
+
+model gift_card_page_cms {
+  id                             Int          @id @default(autoincrement())
+  business_id                    Int
+  page_title                     String       @db.VarChar(2000)
+  page_description               String       @db.VarChar(2000)
+  banner_image_url               String?
+  banner_image_file_name         String?      @db.VarChar(255)
+  banner_image_size              Int?
+  banner_image_mime_type         String?      @db.VarChar(100)
+  banner_s3_key                  String?      @db.VarChar(500)
+  market_copy                    String       @db.VarChar(2000)
+  gift_card_page_image_url       String?
+  gift_card_page_image_file_name String?      @db.VarChar(255)
+  gift_card_page_image_size      Int?
+  gift_card_page_image_mime_type String?      @db.VarChar(100)
+  gift_card_page_image_s3_key    String?      @db.VarChar(500)
+  is_active                      Boolean      @default(true)
+  created_at                     DateTime     @default(now())
+  updated_at                     DateTime     @default(now()) @updatedAt
+  created_by                     Int?
+  updated_by                     Int?
+  business                       new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([is_active])
+  @@index([created_at])
+  @@index([business_id, is_active])
+  @@map("gift_card_page_cms")
+}
+
+model vietlist_plan {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(100)
+  slug          String   @unique @db.VarChar(120)
+  description   String?
+  type          String   @db.VarChar(20)
+  features      Json?
+  price         Decimal? @db.Decimal(10, 2)
+  billing_cycle String?  @db.VarChar(20)
+  is_active     Boolean  @default(true)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @default(now()) @updatedAt
+  created_by    Int?
+  updated_by    Int?
+
+  @@index([slug])
+  @@index([type])
+  @@index([is_active])
+  @@index([created_at])
+  @@index([type, is_active])
+  @@map("vietlist_plans")
+}
+
+model vietlist_user {
+  id                          Int                          @id @default(autoincrement())
+  slug                        String                       @unique @db.VarChar(120)
+  first_name                  String?                      @db.VarChar(100)
+  last_name                   String?                      @db.VarChar(100)
+  email                       String?                      @unique @db.VarChar(255)
+  phone_number                String                       @unique @db.VarChar(10)
+  address                     String?
+  profile_picture             String?
+  bio                         String?
+  gender                      String?                      @db.VarChar(20)
+  birth_date                  DateTime?                    @db.Date
+  status                      String                       @default("active") @db.VarChar(20)
+  role                        String                       @default("general") @db.VarChar(20)
+  email_verified              Boolean                      @default(false)
+  phone_verified              Boolean                      @default(true)
+  last_login_at               DateTime?
+  metadata                    Json?
+  created_at                  DateTime                     @default(now())
+  updated_at                  DateTime                     @default(now()) @updatedAt
+  google_business_connections google_business_connection[]
+  otps                        vietlist_user_otp[]
+  user_plans                  vietlist_user_plan[]
+  sessions                    vietlist_user_session[]
+  alternate_phones            owner_alternate_phone[]
+  beta_access                 beta_access[]
+  device_tokens               vietlist_user_device_token[]
+
+  @@index([phone_number])
+  @@index([email])
+  @@index([slug])
+  @@index([status])
+  @@index([role])
+  @@index([email_verified])
+  @@index([phone_verified])
+  @@index([created_at])
+  @@index([status, role])
+  @@map("vietlist_users")
+}
+
+model vietlist_user_plan {
+  id         Int           @id @default(autoincrement())
+  user_id    Int
+  plan_id    Int
+  is_active  Boolean       @default(true)
+  started_at DateTime      @default(now())
+  expires_at DateTime?
+  created_at DateTime      @default(now())
+  updated_at DateTime      @default(now()) @updatedAt
+  plan_type  String?       @db.VarChar(50)
+  user       vietlist_user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, plan_id])
+  @@index([user_id])
+  @@index([plan_id])
+  @@index([plan_type])
+  @@index([is_active])
+  @@index([started_at])
+  @@index([expires_at])
+  @@index([user_id, is_active])
+  @@index([plan_type, is_active])
+  @@map("vietlist_user_plans")
+}
+
+model vietlist_user_otp {
+  id           Int            @id @default(autoincrement())
+  user_id      Int?
+  phone_number String         @db.VarChar(10)
+  otp          String         @db.VarChar(10)
+  otp_type     String         @db.VarChar(20)
+  expires_at   DateTime
+  is_used      Boolean        @default(false)
+  attempts     Int            @default(0)
+  created_at   DateTime       @default(now())
+  updated_at   DateTime       @default(now()) @updatedAt
+  user         vietlist_user? @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([phone_number])
+  @@index([otp])
+  @@index([otp_type])
+  @@index([expires_at])
+  @@index([is_used])
+  @@index([created_at])
+  @@index([phone_number, otp_type])
+  @@index([phone_number, is_used])
+  @@map("vietlist_user_otps")
+}
+
+model vietlist_user_session {
+  id                 String        @id @default(uuid())
+  user_id            Int
+  access_token       String        @unique
+  refresh_token      String        @unique
+  device_info        String?
+  ip_address         String?       @db.VarChar(45)
+  user_agent         String?
+  is_active          Boolean       @default(true)
+  expires_at         DateTime
+  refresh_expires_at DateTime
+  created_at         DateTime      @default(now())
+  updated_at         DateTime      @default(now()) @updatedAt
+  user               vietlist_user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([access_token])
+  @@index([refresh_token])
+  @@index([is_active])
+  @@index([expires_at])
+  @@index([refresh_expires_at])
+  @@index([created_at])
+  @@map("vietlist_user_sessions")
+}
+
+model owner_alternate_phone {
+  id           Int           @id @default(autoincrement())
+  user_id      Int
+  phone_number String        @unique @db.VarChar(10)
+  is_active    Boolean       @default(true)
+  notes        String?
+  created_at   DateTime      @default(now())
+  updated_at   DateTime      @default(now()) @updatedAt
+  user         vietlist_user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([phone_number])
+  @@index([is_active])
+  @@index([user_id, is_active])
+  @@map("owner_alternate_phones")
+}
+
+model service_favorite {
+  id          Int                     @id @default(autoincrement())
+  user_id     Int
+  business_id Int
+  service_id  Int
+  notes       String?
+  created_at  DateTime                @default(now())
+  updated_at  DateTime                @default(now()) @updatedAt
+  business    new_business            @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  service     business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, service_id])
+  @@index([user_id])
+  @@index([business_id])
+  @@index([service_id])
+  @@index([created_at])
+  @@index([user_id, business_id])
+  @@index([business_id, created_at])
+  @@map("service_favorites")
+}
+
+model combo_service_favorite {
+  id               Int                    @id @default(autoincrement())
+  user_id          Int
+  business_id      Int
+  combo_service_id Int
+  notes            String?
+  created_at       DateTime               @default(now())
+  updated_at       DateTime               @default(now()) @updatedAt
+  business         new_business           @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  combo_service    business_combo_service @relation(fields: [combo_service_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, combo_service_id])
+  @@index([user_id])
+  @@index([business_id])
+  @@index([combo_service_id])
+  @@index([created_at])
+  @@index([user_id, business_id])
+  @@index([business_id, created_at])
+  @@map("combo_service_favorites")
+}
+
+model sales_material {
+  id                       Int          @id @default(autoincrement())
+  business_id              Int
+  appointment_id           Int          @unique
+  transaction_id           String?      @db.VarChar(255)
+  customer_name            String?      @db.VarChar(255)
+  customer_email           String?      @db.VarChar(255)
+  customer_phone           String?      @db.VarChar(20)
+  services_summary         String?
+  staff_member             String?      @db.VarChar(255)
+  technician_id            Int?
+  total_amount             Decimal      @db.Decimal(10, 2)
+  subtotal_amount          Decimal?     @db.Decimal(10, 2)
+  discount_amount          Decimal      @default(0) @db.Decimal(10, 2)
+  commission_amount        Decimal      @default(0) @db.Decimal(10, 2)
+  commission_rate          Decimal?     @db.Decimal(5, 2)
+  supply_cost_amount       Decimal      @default(0) @db.Decimal(10, 2)
+  net_revenue              Decimal      @db.Decimal(10, 2)
+  payment_method           String?      @db.VarChar(50)
+  payment_type             String       @db.VarChar(20)
+  payment_status           String       @db.VarChar(20)
+  payment_confirmed_at     DateTime?
+  appointment_status       String       @db.VarChar(20)
+  scheduled_date           DateTime     @db.Date
+  scheduled_time           String?      @db.VarChar(8)
+  month_year               String       @db.VarChar(7)
+  quarter                  String       @db.VarChar(7)
+  year                     Int          @db.SmallInt
+  days_ago                 Int?
+  is_refunded              Boolean      @default(false)
+  refund_amount            Decimal?     @db.Decimal(10, 2)
+  refund_date              DateTime?
+  last_calculated_at       DateTime     @default(now())
+  calculation_version      String       @default("v1.0") @db.VarChar(10)
+  created_at               DateTime     @default(now())
+  updated_at               DateTime     @default(now()) @updatedAt
+  technician_base_earning  Decimal      @default(0) @db.Decimal(10, 2)
+  technician_final_earning Decimal      @default(0) @db.Decimal(10, 2)
+  technician_supply_cost   Decimal      @default(0) @db.Decimal(10, 2)
+  is_commission_based      Boolean      @default(false)
+  appointment              appointment  @relation(fields: [appointment_id], references: [id], onDelete: Cascade)
+  business                 new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  technician               technician?  @relation(fields: [technician_id], references: [id])
+
+  @@index([business_id])
+  @@index([appointment_id])
+  @@index([technician_id])
+  @@index([payment_method])
+  @@index([payment_type])
+  @@index([payment_status])
+  @@index([appointment_status])
+  @@index([scheduled_date])
+  @@index([payment_confirmed_at])
+  @@index([month_year])
+  @@index([quarter])
+  @@index([year])
+  @@index([is_refunded])
+  @@index([last_calculated_at])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([business_id, payment_status])
+  @@index([business_id, payment_type])
+  @@index([business_id, month_year])
+  @@index([business_id, scheduled_date])
+  @@index([business_id, payment_confirmed_at])
+  @@index([business_id, staff_member])
+  @@index([business_id, payment_method])
+  @@index([business_id, appointment_status])
+  @@index([payment_type, payment_status])
+  @@index([month_year, payment_status])
+  @@index([business_id, payment_type, payment_status])
+  @@index([business_id, month_year, payment_status])
+  @@index([business_id, scheduled_date, payment_status])
+  @@index([business_id, technician_id, scheduled_date])
+  @@index([technician_id, month_year])
+  @@index([business_id, technician_id, month_year])
+  @@map("sales_materials")
+}
+
+model sales_calculation_log {
+  id                 Int           @id @default(autoincrement())
+  business_id        Int?
+  calculation_type   String        @db.VarChar(50)
+  records_processed  Int           @default(0)
+  records_created    Int           @default(0)
+  records_updated    Int           @default(0)
+  records_deleted    Int           @default(0)
+  processing_time_ms Int?
+  status             String        @db.VarChar(20)
+  error_message      String?
+  started_at         DateTime
+  completed_at       DateTime?
+  version            String        @default("v1.0") @db.VarChar(10)
+  created_at         DateTime      @default(now())
+  business           new_business? @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([calculation_type])
+  @@index([status])
+  @@index([started_at])
+  @@index([completed_at])
+  @@index([created_at])
+  @@index([business_id, calculation_type])
+  @@index([business_id, status])
+  @@index([calculation_type, status])
+  @@map("sales_calculation_logs")
+}
+
+model inactive_user_engagement_log {
+  id                   Int                 @id @default(autoincrement())
+  run_type             String              @db.VarChar(20)
+  started_at           DateTime
+  completed_at         DateTime?
+  processing_time_ms   Int?
+  status               String              @db.VarChar(20)
+  error_message        String?
+  inactive_users_found Int                 @default(0)
+  users_processed      Int                 @default(0)
+  users_with_services  Int                 @default(0)
+  users_with_coupons   Int                 @default(0)
+  sms_sent             Int                 @default(0)
+  emails_sent          Int                 @default(0)
+  notification_errors  Int                 @default(0)
+  businesses_affected  Int                 @default(0)
+  business_breakdown   Json?
+  success_rate         Float?
+  notification_rate    Float?
+  user_details         Json?
+  error_details        Json?
+  days_inactive        Int                 @default(21)
+  template_ids_used    Json?
+  scheduler_version    String?             @db.VarChar(20)
+  server_environment   String?             @db.VarChar(20)
+  created_at           DateTime            @default(now())
+  user_notifications   user_notification[]
+
+  @@index([run_type])
+  @@index([status])
+  @@index([started_at])
+  @@index([completed_at])
+  @@index([users_processed])
+  @@index([sms_sent])
+  @@index([emails_sent])
+  @@index([businesses_affected])
+  @@index([success_rate])
+  @@index([created_at])
+  @@index([run_type, status])
+  @@index([started_at, status])
+  @@index([status, created_at])
+  @@index([run_type, started_at])
+  @@map("inactive_user_engagement_logs")
+}
+
+model user_notification {
+  id                    Int                           @id @default(autoincrement())
+  user_id               Int
+  business_id           Int
+  notification_type     String                        @db.VarChar(20)
+  coupon_id             Int?
+  sent_at               DateTime                      @default(now())
+  service_name          String?                       @db.VarChar(255)
+  coupon_code           String?                       @db.VarChar(50)
+  status                String                        @default("sent") @db.VarChar(20)
+  cooldown_until        DateTime?
+  created_at            DateTime                      @default(now())
+  updated_at            DateTime                      @default(now()) @updatedAt
+  engagement_type       String                        @db.VarChar(20)
+  inactive_audit_log_id Int?
+  fresh_audit_log_id    Int?
+  birthday_audit_log_id Int?
+  template_id           String                        @db.VarChar(50)
+  birthday_audit_log    birthday_user_engagement_log? @relation(fields: [birthday_audit_log_id], references: [id])
+  business              new_business                  @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  coupon                coupon?                       @relation(fields: [coupon_id], references: [id])
+  fresh_audit_log       fresh_user_engagement_log?    @relation(fields: [fresh_audit_log_id], references: [id])
+  inactive_audit_log    inactive_user_engagement_log? @relation(fields: [inactive_audit_log_id], references: [id])
+  user                  user                          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([business_id])
+  @@index([sent_at])
+  @@index([cooldown_until])
+  @@index([notification_type])
+  @@index([status])
+  @@index([template_id])
+  @@index([coupon_id])
+  @@index([engagement_type])
+  @@index([inactive_audit_log_id])
+  @@index([fresh_audit_log_id])
+  @@index([birthday_audit_log_id])
+  @@index([user_id, business_id])
+  @@index([user_id, cooldown_until])
+  @@index([business_id, sent_at])
+  @@index([user_id, sent_at])
+  @@index([user_id, engagement_type])
+  @@index([business_id, engagement_type])
+  @@index([engagement_type, sent_at])
+  @@index([user_id, business_id, engagement_type])
+  @@map("user_notifications")
+}
+
+model fresh_user_engagement_log {
+  id                  Int                 @id @default(autoincrement())
+  run_type            String              @db.VarChar(20)
+  started_at          DateTime
+  completed_at        DateTime?
+  processing_time_ms  Int?
+  status              String              @db.VarChar(20)
+  error_message       String?
+  fresh_users_found   Int                 @default(0)
+  users_processed     Int                 @default(0)
+  users_with_coupons  Int                 @default(0)
+  sms_sent            Int                 @default(0)
+  emails_sent         Int                 @default(0)
+  notification_errors Int                 @default(0)
+  businesses_affected Int                 @default(0)
+  business_breakdown  Json?
+  success_rate        Float?
+  notification_rate   Float?
+  user_details        Json?
+  error_details       Json?
+  discount_threshold  String?             @db.VarChar(50)
+  template_ids_used   Json?
+  scheduler_version   String?             @db.VarChar(20)
+  server_environment  String?             @db.VarChar(20)
+  created_at          DateTime            @default(now())
+  user_notifications  user_notification[]
+
+  @@index([run_type])
+  @@index([status])
+  @@index([started_at])
+  @@index([completed_at])
+  @@index([users_processed])
+  @@index([sms_sent])
+  @@index([emails_sent])
+  @@index([businesses_affected])
+  @@index([success_rate])
+  @@index([created_at])
+  @@index([run_type, status])
+  @@index([started_at, status])
+  @@index([status, created_at])
+  @@index([run_type, started_at])
+  @@map("fresh_user_engagement_logs")
+}
+
+model birthday_user_engagement_log {
+  id                          Int                 @id @default(autoincrement())
+  run_type                    String              @db.VarChar(20)
+  started_at                  DateTime
+  completed_at                DateTime?
+  processing_time_ms          Int?
+  status                      String              @db.VarChar(20)
+  error_message               String?
+  birthday_users_found        Int                 @default(0)
+  users_processed             Int                 @default(0)
+  users_with_coupons          Int                 @default(0)
+  sms_sent                    Int                 @default(0)
+  emails_sent                 Int                 @default(0)
+  notification_errors         Int                 @default(0)
+  businesses_affected         Int                 @default(0)
+  business_breakdown          Json?
+  success_rate                Float?
+  notification_rate           Float?
+  birthday_coupon_users       Int                 @default(0)
+  high_discount_users         Int                 @default(0)
+  user_details                Json?
+  error_details               Json?
+  birthday_discount_threshold String?             @db.VarChar(50)
+  template_ids_used           Json?
+  scheduler_version           String?             @db.VarChar(20)
+  server_environment          String?             @db.VarChar(20)
+  created_at                  DateTime            @default(now())
+  user_notifications          user_notification[]
+
+  @@index([run_type])
+  @@index([status])
+  @@index([started_at])
+  @@index([completed_at])
+  @@index([users_processed])
+  @@index([sms_sent])
+  @@index([emails_sent])
+  @@index([businesses_affected])
+  @@index([success_rate])
+  @@index([birthday_coupon_users])
+  @@index([high_discount_users])
+  @@index([created_at])
+  @@index([run_type, status])
+  @@index([started_at, status])
+  @@index([status, created_at])
+  @@index([run_type, started_at])
+  @@map("birthday_user_engagement_logs")
+}
+
+model technician_assignment_job {
+  id                     Int          @id @default(autoincrement())
+  job_id                 String       @unique @db.VarChar(50)
+  business_id            Int
+  user_id                Int
+  status                 String       @default("queued") @db.VarChar(20)
+  progress_percentage    Int          @default(0)
+  current_step           String?      @db.VarChar(100)
+  total_services         Int?         @default(0)
+  processed_services     Int?         @default(0)
+  successful_assignments Int?         @default(0)
+  failed_assignments     Int?         @default(0)
+  skipped_assignments    Int?         @default(0)
+  started_at             DateTime?
+  completed_at           DateTime?
+  processing_time_ms     Int?
+  error_message          String?
+  assignment_results     Json?
+  created_at             DateTime     @default(now())
+  updated_at             DateTime     @default(now()) @updatedAt
+  business               new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([job_id])
+  @@index([business_id])
+  @@index([user_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([business_id, status])
+  @@index([user_id, status])
+  @@index([status, created_at])
+  @@map("technician_assignment_jobs")
+}
+
+model business_twilio_phone {
+  id                          Int                      @id @default(autoincrement())
+  business_id                 Int
+  twilio_phone_number         String                   @unique @db.VarChar(20)
+  twilio_account_sid          String                   @db.VarChar(100)
+  twilio_auth_token           String                   @db.VarChar(100)
+  twilio_api_key              String?                  @db.VarChar(100)
+  twilio_api_secret           String?                  @db.VarChar(100)
+  twiml_app_sid               String?                  @db.VarChar(100)
+  is_active                   Boolean                  @default(true)
+  is_verified                 Boolean                  @default(false)
+  capabilities                Json?
+  monthly_limit_minutes       Int                      @default(1000)
+  current_month_usage_minutes Int                      @default(0)
+  cost_per_minute             Decimal                  @default(0.0150) @db.Decimal(5, 4)
+  created_at                  DateTime                 @default(now())
+  updated_at                  DateTime                 @default(now()) @updatedAt
+  call_logs                   business_call_log[]
+  business                    new_business             @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  voicemail_logs              business_voicemail_log[]
+
+  @@index([business_id])
+  @@index([twilio_phone_number])
+  @@index([is_active])
+  @@map("business_twilio_phones")
+}
+
+model business_twilio_access_request {
+  id                     Int          @id @default(autoincrement())
+  business_id            Int
+  max_calls_per_day      Int          @default(50)
+  max_calls_per_week     Int          @default(300)
+  enable_ai_receptionist Boolean      @default(true)
+  request_reason         String?
+  status                 String       @default("pending") @db.VarChar(20)
+  requested_by           Int?
+  requested_at           DateTime     @default(now())
+  reviewed_by            Int?
+  reviewed_at            DateTime?
+  review_notes           String?
+  created_at             DateTime     @default(now())
+  updated_at             DateTime     @default(now()) @updatedAt
+  business               new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([status])
+  @@index([requested_at])
+  @@index([business_id, status])
+  @@map("business_twilio_access_requests")
+}
+
+model twilio_cost_config {
+  id                        Int       @id @default(autoincrement())
+  cost_per_minute_inbound   Decimal   @default(0.0085) @db.Decimal(6, 4)
+  cost_per_minute_outbound  Decimal   @default(0.0130) @db.Decimal(6, 4)
+  cost_per_minute_ai        Decimal   @default(0.0250) @db.Decimal(6, 4)
+  average_call_duration_min Int       @default(3)
+  markup_percentage         Decimal   @default(20.00) @db.Decimal(5, 2)
+  currency                  String    @default("USD") @db.VarChar(10)
+  is_active                 Boolean   @default(true)
+  effective_from            DateTime  @default(now())
+  effective_until           DateTime?
+  notes                     String?
+  created_by                Int?
+  created_at                DateTime  @default(now())
+  updated_at                DateTime  @default(now()) @updatedAt
+
+  @@index([is_active])
+  @@index([effective_from])
+  @@index([effective_until])
+  @@map("twilio_cost_configs")
+}
+
+model business_twilio_credit {
+  id                      Int                       @id @default(autoincrement())
+  business_id             Int                       @unique
+  credit_balance_minutes  Decimal                   @default(0) @db.Decimal(10, 2)
+  credit_balance_usd      Decimal                   @default(0) @db.Decimal(10, 2)
+  total_purchased_usd     Decimal                   @default(0) @db.Decimal(10, 2)
+  total_consumed_minutes  Decimal                   @default(0) @db.Decimal(10, 2)
+  last_purchase_at        DateTime?
+  last_deduction_at       DateTime?
+  low_balance_alert_sent  Boolean                   @default(false)
+  alert_threshold_minutes Decimal                   @default(60) @db.Decimal(10, 2)
+  created_at              DateTime                  @default(now())
+  updated_at              DateTime                  @default(now()) @updatedAt
+  business                new_business              @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  deductions              twilio_credit_deduction[]
+  purchases               twilio_credit_purchase[]
+
+  @@index([business_id])
+  @@index([credit_balance_minutes])
+  @@index([last_purchase_at])
+  @@map("business_twilio_credits")
+}
+
+model twilio_credit_purchase {
+  id                         Int                    @id @default(autoincrement())
+  business_id                Int
+  credit_id                  Int
+  amount_usd                 Decimal                @db.Decimal(10, 2)
+  minutes_purchased          Decimal                @db.Decimal(10, 2)
+  cost_per_minute            Decimal                @db.Decimal(6, 4)
+  stripe_payment_intent_id   String?                @unique @db.VarChar(255)
+  stripe_checkout_session_id String?                @unique @db.VarChar(255)
+  payment_link               String?
+  payment_status             String                 @default("pending") @db.VarChar(20)
+  paid_at                    DateTime?
+  refunded_at                DateTime?
+  refund_amount              Decimal?               @db.Decimal(10, 2)
+  refund_reason              String?
+  metadata                   Json?
+  created_by                 Int?
+  created_at                 DateTime               @default(now())
+  updated_at                 DateTime               @default(now()) @updatedAt
+  credit                     business_twilio_credit @relation(fields: [credit_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([credit_id])
+  @@index([payment_status])
+  @@index([stripe_payment_intent_id])
+  @@index([stripe_checkout_session_id])
+  @@index([created_at])
+  @@index([business_id, payment_status])
+  @@map("twilio_credit_purchases")
+}
+
+model twilio_credit_deduction {
+  id               Int                    @id @default(autoincrement())
+  business_id      Int
+  credit_id        Int
+  call_log_id      Int?
+  minutes_deducted Decimal                @db.Decimal(10, 2)
+  cost_deducted    Decimal                @db.Decimal(10, 2)
+  cost_per_minute  Decimal                @db.Decimal(6, 4)
+  balance_before   Decimal                @db.Decimal(10, 2)
+  balance_after    Decimal                @db.Decimal(10, 2)
+  call_type        String                 @db.VarChar(20)
+  deduction_reason String?                @db.VarChar(100)
+  created_at       DateTime               @default(now())
+  call_log         business_call_log?     @relation(fields: [call_log_id], references: [id])
+  credit           business_twilio_credit @relation(fields: [credit_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([credit_id])
+  @@index([call_log_id])
+  @@index([created_at])
+  @@index([business_id, created_at])
+  @@map("twilio_credit_deductions")
+}
+
+model business_call_log {
+  id                 Int                         @id @default(autoincrement())
+  business_id        Int
+  twilio_phone_id    Int?
+  call_sid           String                      @unique @db.VarChar(100)
+  direction          String                      @db.VarChar(20)
+  from_number        String                      @db.VarChar(20)
+  to_number          String                      @db.VarChar(20)
+  caller_name        String?                     @db.VarChar(255)
+  call_status        String?                     @db.VarChar(50)
+  call_duration      Int                         @default(0)
+  billable_duration  Int                         @default(0)
+  cost               Decimal                     @default(0.0000) @db.Decimal(8, 4)
+  recording_url      String?                     @db.VarChar(500)
+  recording_duration Int?
+  answered_by        String?                     @db.VarChar(100)
+  answered_by_type   String?                     @db.VarChar(20)
+  call_purpose       String?                     @db.VarChar(100)
+  notes              String?
+  customer_id        Int?
+  appointment_id     Int?
+  started_at         DateTime?
+  answered_at        DateTime?
+  ended_at           DateTime?
+  created_at         DateTime                    @default(now())
+  updated_at         DateTime                    @default(now()) @updatedAt
+  appointment        appointment?                @relation(fields: [appointment_id], references: [id])
+  business           new_business                @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  customer           user?                       @relation(fields: [customer_id], references: [id])
+  twilio_phone       business_twilio_phone?      @relation(fields: [twilio_phone_id], references: [id])
+  participants       business_call_participant[]
+  voicemail_logs     business_voicemail_log[]
+  credit_deductions  twilio_credit_deduction[]
+
+  @@index([business_id])
+  @@index([twilio_phone_id])
+  @@index([call_sid])
+  @@index([direction])
+  @@index([call_status])
+  @@index([from_number])
+  @@index([to_number])
+  @@index([customer_id])
+  @@index([appointment_id])
+  @@index([started_at])
+  @@index([created_at])
+  @@map("business_call_logs")
+}
+
+model business_call_participant {
+  id                Int               @id @default(autoincrement())
+  call_log_id       Int
+  participant_phone String            @db.VarChar(20)
+  participant_name  String?           @db.VarChar(255)
+  participant_type  String            @db.VarChar(50)
+  participant_id    Int?
+  joined_at         DateTime?
+  left_at           DateTime?
+  call_duration     Int               @default(0)
+  created_at        DateTime          @default(now())
+  call_log          business_call_log @relation(fields: [call_log_id], references: [id], onDelete: Cascade)
+
+  @@index([call_log_id])
+  @@index([participant_id])
+  @@map("business_call_participants")
+}
+
+model business_voicemail_log {
+  id                       Int                    @id @default(autoincrement())
+  business_id              Int
+  call_log_id              Int?
+  twilio_phone_id          Int?
+  from_number              String                 @db.VarChar(20)
+  caller_name              String?                @db.VarChar(255)
+  voicemail_url            String                 @db.VarChar(500)
+  voicemail_duration       Int
+  transcription            String?
+  transcription_confidence Decimal?               @db.Decimal(3, 2)
+  is_read                  Boolean                @default(false)
+  is_important             Boolean                @default(false)
+  customer_id              Int?
+  created_at               DateTime               @default(now())
+  updated_at               DateTime               @default(now()) @updatedAt
+  business                 new_business           @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  call_log                 business_call_log?     @relation(fields: [call_log_id], references: [id], onDelete: Cascade)
+  customer                 user?                  @relation(fields: [customer_id], references: [id])
+  twilio_phone             business_twilio_phone? @relation(fields: [twilio_phone_id], references: [id])
+
+  @@index([business_id])
+  @@index([call_log_id])
+  @@index([from_number])
+  @@index([is_read])
+  @@index([created_at])
+  @@map("business_voicemail_logs")
+}
+
+model business_calling_hour {
+  id          Int          @id @default(autoincrement())
+  business_id Int
+  day_of_week Int
+  start_time  DateTime     @db.Time(6)
+  end_time    DateTime     @db.Time(6)
+  timezone    String       @default("America/New_York") @db.VarChar(50)
+  is_active   Boolean      @default(true)
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @default(now()) @updatedAt
+  business    new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@unique([business_id, day_of_week])
+  @@index([business_id])
+  @@index([day_of_week])
+  @@map("business_calling_hours")
+}
+
+model business_static_otp {
+  id           Int          @id @default(autoincrement())
+  business_id  Int          @unique
+  static_otp   String       @unique @db.VarChar(6)
+  is_active    Boolean      @default(true)
+  generated_at DateTime     @default(now())
+  last_used_at DateTime?
+  usage_count  Int          @default(0)
+  created_at   DateTime     @default(now())
+  updated_at   DateTime     @default(now()) @updatedAt
+  business     new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([static_otp])
+  @@index([is_active])
+  @@index([generated_at])
+  @@map("business_static_otps")
+}
+
+model agent_access_request {
+  id           Int          @id @default(autoincrement())
+  business_id  Int
+  agent_id     String?      @db.VarChar(100)
+  agent_name   String       @db.VarChar(255)
+  agent_phone  String       @db.VarChar(20)
+  client_id    String?      @db.VarChar(100)
+  status       String       @default("pending") @db.VarChar(20)
+  requested_at DateTime     @default(now())
+  decided_at   DateTime?
+  note         String?
+  agent_email  String?      @db.VarChar(255)
+  business     new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([status])
+  @@index([requested_at])
+  @@map("agent_access_requests")
+}
+
+model google_business_connection {
+  id                    Int                                @id @default(autoincrement())
+  vietlist_user_id      Int
+  business_id           Int?
+  access_token          String
+  refresh_token         String?
+  token_expires_at      DateTime?
+  scope                 String[]                           @db.VarChar(100)
+  account_email         String?                            @db.VarChar(255)
+  account_name          String?                            @db.VarChar(255)
+  account_picture_url   String?
+  connected_at          DateTime                           @default(now())
+  last_sync_at          DateTime?
+  is_active             Boolean                            @default(true)
+  // AI Reply Configuration
+  ai_reply_enabled      Boolean                            @default(false)
+  ai_reply_personality  String?                            @db.VarChar(500)
+  ai_reply_language     String?                            @default("en") @db.VarChar(10)
+  ai_auto_reply_enabled Boolean                            @default(false)
+  created_at            DateTime                           @default(now())
+  updated_at            DateTime                           @default(now()) @updatedAt
+  google_accounts       google_business_account[]
+  review_analytics      google_business_review_analytics[]
+  business              new_business?                      @relation(fields: [business_id], references: [id])
+  vietlist_user         vietlist_user                      @relation(fields: [vietlist_user_id], references: [id], onDelete: Cascade)
+
+  @@index([vietlist_user_id])
+  @@index([business_id])
+  @@index([account_email])
+  @@index([is_active])
+  @@index([connected_at])
+  @@index([last_sync_at])
+  @@index([created_at])
+  @@index([vietlist_user_id, is_active])
+  @@index([business_id, is_active])
+  @@index([ai_reply_enabled])
+  @@index([ai_auto_reply_enabled])
+  @@map("google_business_connections")
+}
+
+model google_business_account {
+  id                          Int                        @id @default(autoincrement())
+  connection_id               Int
+  google_account_id           String                     @db.VarChar(255)
+  account_name                String?                    @db.VarChar(255)
+  account_type                String?                    @db.VarChar(50)
+  account_status              String?                    @db.VarChar(50)
+  account_email               String?                    @db.VarChar(255)
+  account_picture_url         String?
+  account_verification_status String?                    @db.VarChar(50)
+  account_permissions         String[]                   @db.VarChar(100)
+  last_sync_at                DateTime?
+  created_at                  DateTime                   @default(now())
+  updated_at                  DateTime                   @default(now()) @updatedAt
+  connection                  google_business_connection @relation(fields: [connection_id], references: [id], onDelete: Cascade)
+  locations                   google_business_location[]
+
+  @@unique([connection_id, google_account_id])
+  @@index([connection_id])
+  @@index([google_account_id])
+  @@index([account_email])
+  @@index([account_type])
+  @@index([account_status])
+  @@index([last_sync_at])
+  @@index([created_at])
+  @@index([connection_id, account_status])
+  @@map("google_business_accounts")
+}
+
+model google_business_location {
+  id                           Int                                @id @default(autoincrement())
+  account_id                   Int
+  google_location_id           String                             @db.VarChar(255)
+  location_name                String?                            @db.VarChar(255)
+  location_address             String?
+  location_phone               String?                            @db.VarChar(20)
+  location_website             String?                            @db.VarChar(500)
+  location_email               String?                            @db.VarChar(255)
+  location_latitude            Decimal?                           @db.Decimal(10, 8)
+  location_longitude           Decimal?                           @db.Decimal(11, 8)
+  location_status              String?                            @db.VarChar(50)
+  location_type                String?                            @db.VarChar(50)
+  location_verification_status String?                            @db.VarChar(50)
+  location_metadata            Json?
+  last_sync_at                 DateTime?
+  created_at                   DateTime                           @default(now())
+  updated_at                   DateTime                           @default(now()) @updatedAt
+  account                      google_business_account            @relation(fields: [account_id], references: [id], onDelete: Cascade)
+  reviews                      google_business_review[]
+  review_analytics             google_business_review_analytics[]
+
+  @@unique([account_id, google_location_id])
+  @@index([account_id])
+  @@index([google_location_id])
+  @@index([location_name])
+  @@index([location_status])
+  @@index([location_type])
+  @@index([last_sync_at])
+  @@index([created_at])
+  @@index([account_id, location_status])
+  @@map("google_business_locations")
+}
+
+model google_business_review {
+  id                    Int                           @id @default(autoincrement())
+  location_id           Int
+  google_review_id      String                        @db.VarChar(255)
+  reviewer_name         String?                       @db.VarChar(255)
+  reviewer_picture_url  String?
+  reviewer_is_anonymous Boolean                       @default(false)
+  rating                Int                           @db.SmallInt
+  review_text           String?
+  review_language       String?                       @db.VarChar(10)
+  review_time           DateTime?
+  review_rating_count   Int?                          @db.SmallInt
+  review_translated     Boolean                       @default(false)
+  review_translation    String?
+  review_metadata       Json?
+  last_sync_at          DateTime?
+  // AI Reply Tracking
+  ai_reply_generated    Boolean                       @default(false)
+  ai_reply_approved     Boolean?
+  ai_reply_edited       Boolean                       @default(false)
+  sentiment             String?                       @db.VarChar(20)
+  reply_source          String?                       @default("manual") @db.VarChar(20)
+  created_at            DateTime                      @default(now())
+  updated_at            DateTime                      @default(now()) @updatedAt
+  replies               google_business_review_reply?
+  location              google_business_location      @relation(fields: [location_id], references: [id], onDelete: Cascade)
+
+  @@unique([location_id, google_review_id])
+  @@index([location_id])
+  @@index([google_review_id])
+  @@index([reviewer_name])
+  @@index([rating])
+  @@index([review_time])
+  @@index([last_sync_at])
+  @@index([created_at])
+  @@index([location_id, rating])
+  @@index([location_id, review_time])
+  @@index([sentiment])
+  @@index([reply_source])
+  @@index([ai_reply_generated])
+  @@map("google_business_reviews")
+}
+
+model google_business_review_reply {
+  id               Int                    @id @default(autoincrement())
+  review_id        Int                    @unique
+  reply_text       String
+  reply_time       DateTime?
+  reply_author     String?                @db.VarChar(255)
+  reply_metadata   Json?
+  last_sync_at     DateTime?
+  // AI Tracking
+  is_ai_generated  Boolean                @default(false)
+  ai_original_text String?
+  posted_to_google Boolean                @default(false)
+  posted_at        DateTime?
+  created_at       DateTime               @default(now())
+  updated_at       DateTime               @default(now()) @updatedAt
+  review           google_business_review @relation(fields: [review_id], references: [id], onDelete: Cascade)
+
+  @@index([review_id])
+  @@index([reply_time])
+  @@index([last_sync_at])
+  @@index([created_at])
+  @@index([is_ai_generated])
+  @@index([posted_to_google])
+  @@index([posted_at])
+  @@map("google_business_review_replies")
+}
+
+model google_business_review_analytics {
+  id                   Int                        @id @default(autoincrement())
+  connection_id        Int
+  location_id          Int
+  period_date          DateTime                   @db.Date
+  total_reviews        Int                        @default(0)
+  average_rating       Decimal?                   @db.Decimal(3, 2)
+  rating_1_count       Int                        @default(0)
+  rating_2_count       Int                        @default(0)
+  rating_3_count       Int                        @default(0)
+  rating_4_count       Int                        @default(0)
+  rating_5_count       Int                        @default(0)
+  total_replies        Int                        @default(0)
+  ai_replies_count     Int                        @default(0)
+  manual_replies_count Int                        @default(0)
+  response_rate        Decimal?                   @db.Decimal(5, 2)
+  created_at           DateTime                   @default(now())
+  updated_at           DateTime                   @default(now()) @updatedAt
+  connection           google_business_connection @relation(fields: [connection_id], references: [id], onDelete: Cascade)
+  location             google_business_location   @relation(fields: [location_id], references: [id], onDelete: Cascade)
+
+  @@unique([location_id, period_date])
+  @@index([connection_id])
+  @@index([location_id])
+  @@index([period_date])
+  @@index([location_id, period_date])
+  @@map("google_business_review_analytics")
+}
+
+model gift_card_template {
+  id                        Int                              @id @default(autoincrement())
+  business_id               Int
+  title                     String?                          @db.VarChar(200)
+  amount_per_card           Decimal                          @db.Decimal(10, 2)
+  validity_from             DateTime?
+  validity_to               DateTime?
+  validity_duration_days    Int?                             @db.SmallInt
+  terms_and_conditions      String?
+  image_url                 String?                          @db.VarChar(500)
+  image_file_name           String?                          @db.VarChar(255)
+  image_size                Int?
+  image_mime_type           String?                          @db.VarChar(100)
+  s3_key                    String?                          @db.VarChar(500)
+  single_use_flag           Boolean                          @default(false)
+  allow_partial_redemptions Boolean                          @default(true)
+  status                    String                           @default("active") @db.VarChar(20)
+  preissued_count           Int?                             @default(0)
+  created_at                DateTime                         @default(now())
+  updated_at                DateTime                         @default(now()) @updatedAt
+  created_by                Int?
+  updated_by                Int?
+  instances                 gift_card_instance[]
+  combos                    gift_card_template_combo_map[]
+  services                  gift_card_template_service_map[]
+  business                  new_business                     @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([updated_at])
+  @@index([validity_from])
+  @@index([validity_to])
+  @@map("gift_card_templates")
+}
+
+model gift_card_template_service_map {
+  id          Int                     @id @default(autoincrement())
+  template_id Int
+  service_id  Int
+  created_at  DateTime                @default(now())
+  service     business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+  template    gift_card_template      @relation(fields: [template_id], references: [id], onDelete: Cascade)
+
+  @@unique([template_id, service_id])
+  @@index([template_id])
+  @@index([service_id])
+  @@map("gift_card_template_service_map")
+}
+
+model gift_card_template_combo_map {
+  id          Int                    @id @default(autoincrement())
+  template_id Int
+  combo_id    Int
+  created_at  DateTime               @default(now())
+  combo       business_combo_service @relation(fields: [combo_id], references: [id], onDelete: Cascade)
+  template    gift_card_template     @relation(fields: [template_id], references: [id], onDelete: Cascade)
+
+  @@unique([template_id, combo_id])
+  @@index([template_id])
+  @@index([combo_id])
+  @@map("gift_card_template_combo_map")
+}
+
+model gift_card_policy {
+  id                   Int                            @id @default(autoincrement())
+  business_id          Int
+  max_custom_value     Decimal                        @db.Decimal(10, 2)
+  terms_and_conditions String?
+  enable_custom_image  Boolean                        @default(true)
+  status               String                         @default("active") @db.VarChar(20)
+  created_at           DateTime                       @default(now())
+  updated_at           DateTime                       @default(now()) @updatedAt
+  created_by           Int?
+  updated_by           Int?
+  title                String?                        @db.VarChar(200)
+  instances            gift_card_instance[]
+  business             new_business                   @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  combos               gift_card_policy_combo_map[]
+  services             gift_card_policy_service_map[]
+
+  @@index([business_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([updated_at])
+  @@map("gift_card_policies")
+}
+
+model gift_card_policy_service_map {
+  id         Int                     @id @default(autoincrement())
+  policy_id  Int
+  service_id Int
+  created_at DateTime                @default(now())
+  policy     gift_card_policy        @relation(fields: [policy_id], references: [id], onDelete: Cascade)
+  service    business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+
+  @@unique([policy_id, service_id])
+  @@index([policy_id])
+  @@index([service_id])
+  @@map("gift_card_policy_service_map")
+}
+
+model gift_card_policy_combo_map {
+  id         Int                    @id @default(autoincrement())
+  policy_id  Int
+  combo_id   Int
+  created_at DateTime               @default(now())
+  combo      business_combo_service @relation(fields: [combo_id], references: [id], onDelete: Cascade)
+  policy     gift_card_policy       @relation(fields: [policy_id], references: [id], onDelete: Cascade)
+
+  @@unique([policy_id, combo_id])
+  @@index([policy_id])
+  @@index([combo_id])
+  @@map("gift_card_policy_combo_map")
+}
+
+model gift_card_instance {
+  id                        Int                    @id @default(autoincrement())
+  business_id               Int
+  template_id               Int?
+  policy_id                 Int?
+  unique_code               String                 @unique @db.VarChar(50)
+  title                     String?                @db.VarChar(200)
+  description               String?
+  image_url                 String?                @db.VarChar(500)
+  image_file_name           String?                @db.VarChar(255)
+  image_size                Int?
+  image_mime_type           String?                @db.VarChar(100)
+  s3_key                    String?                @db.VarChar(500)
+  recipient_name            String?                @db.VarChar(100)
+  recipient_email           String?                @db.VarChar(255)
+  recipient_phone           String?                @db.VarChar(20)
+  message_body              String?                @db.VarChar(500)
+  purchaser_user_id         Int?
+  initial_amount            Decimal                @db.Decimal(10, 2)
+  current_balance           Decimal                @db.Decimal(10, 2)
+  currency                  String                 @default("USD") @db.VarChar(10)
+  issue_date                DateTime?              @default(now())
+  expiry_date               DateTime?
+  status                    String                 @default("available") @db.VarChar(30)
+  single_use_flag           Boolean                @default(false)
+  allow_partial_redemptions Boolean                @default(true)
+  allowed_any_service       Boolean                @default(false)
+  payment_reference         String?                @db.VarChar(255)
+  payment_transaction_id    String?                @db.VarChar(255)
+  payment_url               String?                @db.VarChar(500)
+  delivery_method           String?                @default("email") @db.VarChar(20)
+  scheduled_delivery_date   DateTime?
+  revoked_at                DateTime?
+  revoked_by                Int?
+  revoked_reason            String?
+  created_at                DateTime               @default(now())
+  updated_at                DateTime               @default(now()) @updatedAt
+  payment_expires_at        DateTime?
+  payment_failed_at         DateTime?
+  payment_link_sent_at      DateTime?
+  payment_link_sent_to      String?                @db.VarChar(255)
+  purchase_idempotency_key  String?                @unique @db.VarChar(100)
+  purchaser_email           String?                @db.VarChar(255)
+  purchaser_name            String?                @db.VarChar(100)
+  purchaser_phone           String?                @db.VarChar(20)
+  business                  new_business           @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  policy                    gift_card_policy?      @relation(fields: [policy_id], references: [id])
+  template                  gift_card_template?    @relation(fields: [template_id], references: [id])
+  redemptions               gift_card_redemption[]
+
+  @@index([business_id])
+  @@index([template_id])
+  @@index([policy_id])
+  @@index([status])
+  @@index([expiry_date])
+  @@index([created_at])
+  @@index([payment_expires_at])
+  @@index([payment_reference])
+  @@map("gift_card_instances")
+}
+
+model gift_card_redemption {
+  id                       Int                @id @default(autoincrement())
+  gift_card_id             Int
+  business_id              Int
+  service_id               Int?
+  combo_service_id         Int?
+  appointment_id           Int?
+  amount_deducted          Decimal            @db.Decimal(10, 2)
+  remaining_balance        Decimal            @db.Decimal(10, 2)
+  tip_amount               Decimal            @default(0) @db.Decimal(10, 2)
+  idempotency_key          String?            @unique @db.VarChar(100)
+  notes                    String?
+  created_by               Int?
+  created_at               DateTime           @default(now())
+  appointment_total_amount Decimal?           @db.Decimal(10, 2)
+  balance_before           Decimal?           @db.Decimal(10, 2)
+  business                 new_business       @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  gift_card                gift_card_instance @relation(fields: [gift_card_id], references: [id], onDelete: Cascade)
+
+  @@index([gift_card_id])
+  @@index([business_id])
+  @@index([service_id])
+  @@index([combo_service_id])
+  @@index([appointment_id])
+  @@index([created_at])
+  @@map("gift_card_redemptions")
+}
+
+model feedback_token {
+  id             Int       @id @default(autoincrement())
+  token          String    @unique @db.VarChar(255)
+  appointment_id Int
+  user_id        Int
+  business_id    Int
+  technician_id  Int?
+  expires_at     DateTime
+  is_used        Boolean   @default(false)
+  used_at        DateTime?
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @default(now()) @updatedAt
+
+  @@index([token])
+  @@index([appointment_id])
+  @@index([user_id])
+  @@index([business_id])
+  @@index([expires_at])
+  @@index([is_used])
+  @@index([expires_at, is_used])
+  @@map("feedback_tokens")
+}
+
+model promotional_campaign {
+  id                   Int                      @id @default(autoincrement())
+  business_id          Int
+  base_coupon_id       Int
+  title                String                   @db.VarChar(200)
+  short_offer_text     String                   @db.VarChar(500)
+  terms_and_conditions String?
+  image_url            String?                  @db.VarChar(500)
+  image_file_name      String?                  @db.VarChar(255)
+  image_size           Int?
+  image_mime_type      String?                  @db.VarChar(100)
+  s3_key               String?                  @db.VarChar(500)
+  duration_days        Int                      @db.SmallInt
+  starts_at            DateTime
+  expires_at           DateTime
+  status               String                   @default("active") @db.VarChar(20)
+  redemption_limit     Int?
+  redemption_count     Int                      @default(0)
+  show_on_directory    Boolean                  @default(true)
+  show_on_theme        Boolean                  @default(true)
+  created_at           DateTime                 @default(now())
+  updated_at           DateTime                 @default(now()) @updatedAt
+  created_by           Int?
+  updated_by           Int?
+  base_coupon          coupon                   @relation(fields: [base_coupon_id], references: [id], onDelete: Cascade)
+  business             new_business             @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  otps                 promotional_otp[]
+  redemptions          promotional_redemption[]
+
+  @@index([business_id])
+  @@index([base_coupon_id])
+  @@index([status])
+  @@index([expires_at])
+  @@index([starts_at])
+  @@index([business_id, status])
+  @@index([status, expires_at])
+  @@index([show_on_directory])
+  @@index([show_on_theme])
+  @@map("promotional_campaigns")
+}
+
+model promotional_redemption {
+  id                Int                  @id @default(autoincrement())
+  promotion_id      Int
+  business_id       Int
+  coupon_usage_id   Int?
+  phone_number      String               @db.VarChar(20)
+  unique_promo_code String               @unique @db.VarChar(50)
+  source            String               @db.VarChar(20)
+  referrer_url      String?              @db.VarChar(500)
+  claimed_at        DateTime             @default(now())
+  redeemed_at       DateTime?
+  is_redeemed       Boolean              @default(false)
+  created_at        DateTime             @default(now())
+  updated_at        DateTime             @default(now()) @updatedAt
+  business          new_business         @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  coupon_usage      coupon_usage?        @relation(fields: [coupon_usage_id], references: [id])
+  campaign          promotional_campaign @relation(fields: [promotion_id], references: [id], onDelete: Cascade)
+
+  @@unique([promotion_id, phone_number])
+  @@index([promotion_id])
+  @@index([business_id])
+  @@index([phone_number])
+  @@index([unique_promo_code])
+  @@index([source])
+  @@index([is_redeemed])
+  @@index([promotion_id, source])
+  @@index([business_id, is_redeemed])
+  @@index([claimed_at])
+  @@map("promotional_redemptions")
+}
+
+model promotional_otp {
+  id           Int                  @id @default(autoincrement())
+  phone_number String               @db.VarChar(20)
+  otp          String               @db.VarChar(10)
+  otp_type     String               @default("promo_claim") @db.VarChar(20)
+  business_id  Int
+  promotion_id Int
+  expires_at   DateTime
+  is_used      Boolean              @default(false)
+  attempts     Int                  @default(0)
+  created_at   DateTime             @default(now())
+  updated_at   DateTime             @default(now()) @updatedAt
+  business     new_business         @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  campaign     promotional_campaign @relation(fields: [promotion_id], references: [id], onDelete: Cascade)
+
+  @@index([phone_number])
+  @@index([promotion_id])
+  @@index([expires_at])
+  @@index([is_used])
+  @@index([phone_number, promotion_id])
+  @@index([expires_at, is_used])
+  @@map("promotional_otps")
+}
+
+model support_ticket {
+  id             Int                      @id @default(autoincrement())
+  ticket_uid     String                   @unique @db.VarChar(50)
+  business_id    Int
+  raiser_user_id Int
+  title          String                   @db.VarChar(200)
+  description    String
+  issue_type     String                   @db.VarChar(50)
+  media_type     String                   @db.VarChar(50)
+  section_module String?                  @db.VarChar(100)
+  status         String                   @default("open") @db.VarChar(20)
+  created_at     DateTime                 @default(now())
+  updated_at     DateTime                 @default(now()) @updatedAt
+  last_reply_at  DateTime?
+  messages       support_ticket_message[]
+  watchers       support_ticket_watcher[]
+  business       new_business             @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([ticket_uid])
+  @@index([business_id])
+  @@index([raiser_user_id])
+  @@index([status])
+  @@index([issue_type])
+  @@index([media_type])
+  @@index([created_at])
+  @@index([last_reply_at])
+  @@index([business_id, status])
+  @@index([raiser_user_id, status])
+  @@map("support_tickets")
+}
+
+model support_ticket_message {
+  id             Int                         @id @default(autoincrement())
+  ticket_id      Int
+  author_type    String                      @db.VarChar(20)
+  author_user_id Int?
+  message_body   String
+  created_at     DateTime                    @default(now())
+  updated_at     DateTime                    @default(now()) @updatedAt
+  attachments    support_ticket_attachment[]
+  ticket         support_ticket              @relation(fields: [ticket_id], references: [id], onDelete: Cascade)
+
+  @@index([ticket_id])
+  @@index([author_type])
+  @@index([created_at])
+  @@index([ticket_id, created_at])
+  @@map("support_ticket_messages")
+}
+
+model support_ticket_watcher {
+  id         Int            @id @default(autoincrement())
+  ticket_id  Int
+  email      String         @db.VarChar(255)
+  created_at DateTime       @default(now())
+  updated_at DateTime       @default(now()) @updatedAt
+  ticket     support_ticket @relation(fields: [ticket_id], references: [id], onDelete: Cascade)
+
+  @@unique([ticket_id, email])
+  @@index([ticket_id])
+  @@index([email])
+  @@map("support_ticket_watchers")
+}
+
+model support_ticket_attachment {
+  id         Int                    @id @default(autoincrement())
+  message_id Int
+  file_url   String
+  file_name  String                 @db.VarChar(255)
+  file_size  Int
+  mime_type  String                 @db.VarChar(100)
+  s3_key     String
+  created_at DateTime               @default(now())
+  message    support_ticket_message @relation(fields: [message_id], references: [id], onDelete: Cascade)
+
+  @@index([message_id])
+  @@map("support_ticket_attachments")
+}
+
+model business_checklist_override {
+  id          Int      @id @default(autoincrement())
+  business_id Int
+  item_key    String   @db.VarChar(50)
+  status      String?  @db.VarChar(20)
+  note        String?
+  links_json  String?
+  updated_by  Int?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+
+  @@unique([business_id, item_key])
+  @@index([business_id])
+  @@index([item_key])
+  @@map("business_checklist_overrides")
+}
+
+model seo_suggestion {
+  id                      Int                          @id @default(autoincrement())
+  business_subcategory_id Int
+  category                String?                      @db.VarChar(100)
+  keyword                 String                       @db.VarChar(255)
+  additional_info         String?
+  city                    String?                      @db.VarChar(100)
+  suggestion_date         DateTime?                    @db.Date
+  created_at              DateTime                     @default(now())
+  updated_at              DateTime                     @default(now()) @updatedAt
+  applications            seo_suggestion_application[]
+  subcategory             business_subcategory         @relation(fields: [business_subcategory_id], references: [id], onDelete: Cascade)
+
+  @@index([business_subcategory_id])
+  @@index([keyword])
+  @@index([city])
+  @@index([suggestion_date])
+  @@index([created_at])
+  @@map("seo_suggestions")
+}
+
+model seo_suggestion_application {
+  id            Int            @id @default(autoincrement())
+  suggestion_id Int
+  business_id   Int
+  applied_at    DateTime       @default(now())
+  applied_by    Int?
+  status        String?        @db.VarChar(20)
+  notes         String?
+  business      new_business   @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  suggestion    seo_suggestion @relation(fields: [suggestion_id], references: [id], onDelete: Cascade)
+
+  @@unique([suggestion_id, business_id])
+  @@index([suggestion_id])
+  @@index([business_id])
+  @@index([applied_at])
+  @@map("seo_suggestion_applications")
+}
+
+model seo_import_job {
+  id             String             @id @default(uuid())
+  status         String             @db.VarChar(20)
+  file_name      String?            @db.VarChar(255)
+  file_size      Int?
+  s3_key         String?            @db.VarChar(500)
+  total_rows     Int                @default(0)
+  processed_rows Int                @default(0)
+  error_count    Int                @default(0)
+  error_message  String?
+  created_at     DateTime           @default(now())
+  updated_at     DateTime           @default(now()) @updatedAt
+  errors         seo_import_error[]
+
+  @@index([status])
+  @@index([created_at])
+  @@map("seo_import_jobs")
+}
+
+model seo_import_error {
+  id            Int            @id @default(autoincrement())
+  job_id        String
+  row_num       Int?
+  raw_row       String?
+  error_message String
+  created_at    DateTime       @default(now())
+  job           seo_import_job @relation(fields: [job_id], references: [id], onDelete: Cascade)
+
+  @@index([job_id])
+  @@map("seo_import_errors")
+}
+
+model ai_automation_metric {
+  id              Int          @id @default(autoincrement())
+  business_id     Int
+  metric_type     String       @db.VarChar(50)
+  source_type     String?      @db.VarChar(50)
+  appointment_id  Int?
+  conversation_id String?      @db.VarChar(255)
+  revenue_amount  Decimal?     @db.Decimal(10, 2)
+  metadata        Json?
+  created_at      DateTime     @default(now())
+  appointment     appointment? @relation(fields: [appointment_id], references: [id])
+  business        new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([metric_type])
+  @@index([source_type])
+  @@index([appointment_id])
+  @@index([created_at])
+  @@map("ai_automation_metrics")
+}
+
+model admin_menu_access {
+  id          Int         @id @default(autoincrement())
+  adminUserId Int
+  menuKey     String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime
+  admin_users admin_users @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@unique([adminUserId, menuKey])
+  @@index([adminUserId])
+  @@index([menuKey])
+}
+
+model admin_users {
+  id                Int                 @id @default(autoincrement())
+  email             String              @unique
+  name              String
+  role              String              @default("admin")
+  profileImageUrl   String?
+  isActive          Boolean             @default(true)
+  invitedBy         Int?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime
+  admin_menu_access admin_menu_access[]
+}
+
+model ses_email_verification {
+  id                         Int       @id @default(autoincrement())
+  email                      String    @unique @db.VarChar(255)
+  user_id                    Int?
+  owner_user_id              Int
+  aws_identity_arn           String?   @db.VarChar(500)
+  verification_status        String    @default("pending") @db.VarChar(20)
+  verification_email_sent_at DateTime?
+  verified_at                DateTime?
+  aws_verification_token     String?   @db.VarChar(500)
+  error_message              String?
+  retry_count                Int       @default(0)
+  created_at                 DateTime  @default(now())
+  updated_at                 DateTime  @default(now()) @updatedAt
+
+  @@index([email])
+  @@index([user_id])
+  @@index([owner_user_id])
+  @@index([verification_status])
+  @@index([created_at])
+  @@index([owner_user_id, verification_status])
+  @@map("ses_email_verifications")
+}
+
+model beta_access {
+  id         Int           @id @default(autoincrement())
+  owner_id   Int
+  beta_code  String        @unique @db.VarChar(50)
+  is_active  Boolean       @default(true)
+  created_at DateTime      @default(now())
+  updated_at DateTime      @default(now()) @updatedAt
+  owner      vietlist_user @relation(fields: [owner_id], references: [id], onDelete: Cascade)
+
+  @@index([owner_id])
+  @@index([beta_code])
+  @@index([is_active])
+  @@map("beta_access")
+}
+
+model qr_checkin_log {
+  id             Int          @id @default(autoincrement())
+  business_id    Int
+  user_id        Int?
+  appointment_id Int?
+  checkin_type   String       @db.VarChar(20) // 'appointment' | 'walkin'
+  checked_in_at  DateTime     @default(now())
+  guest_name     String?      @db.VarChar(100)
+  guest_phone    String?      @db.VarChar(20)
+  guest_email    String?      @db.VarChar(255)
+  source         String       @default("qr") @db.VarChar(20) // 'qr', 'manual', 'kiosk'
+  notes          String?
+  metadata       Json?
+  created_at     DateTime     @default(now())
+  business       new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  user           user?        @relation(fields: [user_id], references: [id], onDelete: SetNull)
+  appointment    appointment? @relation(fields: [appointment_id], references: [id], onDelete: SetNull)
+
+  @@index([business_id])
+  @@index([user_id])
+  @@index([appointment_id])
+  @@index([checkin_type])
+  @@index([checked_in_at])
+  @@index([guest_phone])
+  @@index([business_id, checked_in_at])
+  @@index([business_id, checkin_type])
+  @@index([business_id, checkin_type, checked_in_at])
+  @@map("qr_checkin_logs")
+}
+
+model service_image_generation_log {
+  id               Int                    @id @default(autoincrement())
+  service_id       Int
+  business_id      Int
+  user_id          Int
+  input_name       String                 @db.VarChar(200)
+  input_category   String                 @db.VarChar(100)
+  input_desc       String?
+  generated_prompt String?
+  image_url        String?                @db.VarChar(500)
+  s3_key           String?                @db.VarChar(500)
+  status           String                 @default("success") @db.VarChar(20)
+  error            String?
+  duration_ms      Int?
+  created_at       DateTime               @default(now())
+
+  service          business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+  business         new_business            @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([service_id, created_at])
+  @@index([business_id])
+  @@index([user_id])
+  @@map("service_image_generation_logs")
+}
+
+model service_menu_extraction_job {
+  id                  Int          @id @default(autoincrement())
+  business_id         Int
+  user_id             Int
+  source_file_urls    String
+  source_s3_keys      String
+  file_count          Int          @default(1)
+  source_file_type    String       @db.VarChar(10)
+  status              String       @default("pending") @db.VarChar(30)
+  total_services_found Int         @default(0)
+  services_matched    Int          @default(0)
+  services_created    Int          @default(0)
+  services_failed     Int          @default(0)
+  services_deactivated Int         @default(0)
+  raw_extracted_text  String?
+  parsed_services_json String?
+  processing_log      String?
+  error               String?
+  started_at          DateTime?
+  completed_at        DateTime?
+  created_at          DateTime     @default(now())
+  updated_at          DateTime     @default(now()) @updatedAt
+
+  business            new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([status])
+  @@index([business_id, created_at])
+  @@map("service_menu_extraction_jobs")
+}
+
+// ─── App HUB — Outreach Conversation Cache ───────────────────────────────────
+
+model outreach_conversation {
+  id               String   @id // AI-CRM conversationId (cuid)
+  vietlist_user_id Int
+  business_id      Int?
+  phone            String?  @db.VarChar(20)
+  name             String?  @db.VarChar(255)
+  language         String?  @default("en") @db.VarChar(10)
+  status           String?  @db.VarChar(50)
+  salon_profile    Json?
+  last_synced_at   DateTime @default(now())
+  created_at       DateTime @default(now())
+  updated_at       DateTime @default(now()) @updatedAt
+
+  messages outreach_message[]
+
+  @@unique([vietlist_user_id])
+  @@index([business_id])
+  @@map("outreach_conversations")
+}
+
+model outreach_message {
+  id              Int      @id @default(autoincrement())
+  conversation_id String
+  role            String   @db.VarChar(20) // "assistant" | "user" | "system"
+  content         String   @db.Text
+  channel         String   @db.VarChar(20) // "sms" | "app_hub" | "system"
+  sent_at         DateTime
+  created_at      DateTime @default(now())
+
+  conversation outreach_conversation @relation(fields: [conversation_id], references: [id], onDelete: Cascade)
+
+  @@index([conversation_id, sent_at])
+  @@map("outreach_messages")
+}
+
+// ─── SMS Suppression List — Tracks numbers that should not receive SMS ────────
+
+model sms_suppression_list {
+  id           Int      @id @default(autoincrement())
+  phone_e164   String   @db.VarChar(20)
+  reason       String   @db.VarChar(50) // opt_out, invalid_number, unreachable, landline, carrier_blocked, unsubscribed
+  twilio_error Int?     // original Twilio error code (21610, 21614, 30003, etc.)
+  source       String   @db.VarChar(50) // auto_error, manual, webhook_stop, bounce_script
+  notes        String?  @db.Text
+  business_id  Int?     // NULL = global suppression, set = business-specific
+  created_at   DateTime @default(now())
+  expires_at   DateTime? // NULL = permanent, set = temporary suppression
+
+  @@unique([phone_e164, business_id])
+  @@index([phone_e164])
+  @@index([business_id])
+  @@index([reason])
+  @@map("sms_suppression_list")
+}
+
+// ─── Chia-Turn Rotation System ───────────────────────────────────────────────
+
+model technician_daily_arrival {
+  id            Int        @id @default(autoincrement())
+  business_id   Int
+  technician_id Int
+  work_date     DateTime   @db.Date
+  arrived_at    DateTime   @default(now())
+  created_at    DateTime   @default(now())
+  business      new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  technician    technician   @relation(fields: [technician_id], references: [id], onDelete: Cascade)
+
+  @@unique([business_id, technician_id, work_date])
+  @@index([business_id])
+  @@index([technician_id])
+  @@index([work_date])
+  @@index([business_id, work_date])
+  @@map("technician_daily_arrivals")
+}
+
+model rotation_group {
+  id          Int      @id @default(autoincrement())
+  business_id Int
+  name        String   @db.VarChar(100)
+  is_default  Boolean  @default(false)
+  sort_order  Int      @default(0)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+  business    new_business @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  services    rotation_group_service[]
+  technicians rotation_group_technician[]
+
+  @@index([business_id])
+  @@index([is_default])
+  @@map("rotation_groups")
+}
+
+model rotation_group_service {
+  id                Int                    @id @default(autoincrement())
+  rotation_group_id Int
+  service_id        Int
+  created_at        DateTime               @default(now())
+  rotation_group    rotation_group         @relation(fields: [rotation_group_id], references: [id], onDelete: Cascade)
+  service           business_custom_service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+
+  @@unique([rotation_group_id, service_id])
+  @@index([rotation_group_id])
+  @@index([service_id])
+  @@map("rotation_group_services")
+}
+
+model rotation_group_technician {
+  id                Int            @id @default(autoincrement())
+  rotation_group_id Int
+  technician_id     Int
+  created_at        DateTime       @default(now())
+  rotation_group    rotation_group @relation(fields: [rotation_group_id], references: [id], onDelete: Cascade)
+  technician        technician     @relation(fields: [technician_id], references: [id], onDelete: Cascade)
+
+  @@unique([rotation_group_id, technician_id])
+  @@index([rotation_group_id])
+  @@index([technician_id])
+  @@map("rotation_group_technicians")
+}
+
+model ai_usage_log {
+  id                  Int      @id @default(autoincrement())
+  business_id         Int
+  feature             String   @db.VarChar(100)
+  model               String   @db.VarChar(50)
+  input_tokens        Int      @default(0)
+  output_tokens       Int      @default(0)
+  total_tokens        Int      @default(0)
+  image_count         Int      @default(0)
+  estimated_cost_cents Int     @default(0)
+  duration_ms         Int?
+  metadata            Json?
+  created_at          DateTime @default(now())
+
+  @@index([business_id])
+  @@index([business_id, feature])
+  @@index([business_id, created_at])
+  @@index([feature])
+  @@index([model])
+  @@index([created_at])
+  @@map("ai_usage_logs")
+}
+
+model subscription_plan {
+  id                  Int      @id @default(autoincrement())
+  code                String   @unique @db.VarChar(50)
+  name                String   @db.VarChar(100)
+  plan_type           String   @db.VarChar(20)
+  included_techs      Int      @default(0)
+  base_price_cents    Int      @default(0)
+  monthly_price_cents Int      @default(0)
+  annual_price_cents  Int      @default(0)
+  stripe_price_monthly String? @db.VarChar(255)
+  stripe_price_yearly  String? @db.VarChar(255)
+  is_most_valuable    Boolean  @default(false)
+  trial_days          Int      @default(30)
+  features            Json?
+  is_active           Boolean  @default(true)
+  created_at          DateTime @default(now())
+  updated_at          DateTime @default(now()) @updatedAt
+
+  addon_prices   addon_price[]
+  subscriptions  business_subscription[]
+
+  @@index([code])
+  @@index([is_active])
+  @@map("subscription_plans")
+}
+
+model subscription_addon {
+  id         Int      @id @default(autoincrement())
+  code       String   @unique @db.VarChar(50)
+  name       String   @db.VarChar(100)
+  stackable  Boolean  @default(false)
+  features   Json?
+  is_active  Boolean  @default(true)
+  created_at DateTime @default(now())
+
+  prices        addon_price[]
+  active_addons business_subscription_addon[]
+
+  @@map("subscription_addons")
+}
+
+model addon_price {
+  id                  Int    @id @default(autoincrement())
+  addon_id            Int
+  plan_id             Int
+  monthly_price_cents Int
+  annual_price_cents  Int
+  stripe_price_monthly String? @db.VarChar(255)
+  stripe_price_yearly  String? @db.VarChar(255)
+
+  addon subscription_addon @relation(fields: [addon_id], references: [id])
+  plan  subscription_plan  @relation(fields: [plan_id], references: [id])
+
+  @@unique([addon_id, plan_id])
+  @@index([addon_id])
+  @@index([plan_id])
+  @@map("addon_prices")
+}
+
+model business_subscription {
+  id                     Int       @id @default(autoincrement())
+  business_id            Int       @unique
+  plan_id                Int
+  status                 String    @default("free") @db.VarChar(20)
+  billing_cycle          String?   @db.VarChar(10)
+  current_price_cents    Int?
+  stripe_customer_id     String?   @db.VarChar(255)
+  stripe_subscription_id String?   @unique @db.VarChar(255)
+  trial_start            DateTime?
+  trial_end              DateTime?
+  trial_used             Boolean   @default(false)
+  current_period_start   DateTime?
+  current_period_end     DateTime?
+  cancel_at_period_end   Boolean   @default(false)
+  cancelled_at           DateTime?
+  created_at             DateTime  @default(now())
+  updated_at             DateTime  @default(now()) @updatedAt
+
+  business new_business      @relation(fields: [business_id], references: [id])
+  plan     subscription_plan @relation(fields: [plan_id], references: [id])
+  payments subscription_payment[]
+  addons   business_subscription_addon[]
+
+  @@index([business_id])
+  @@index([plan_id])
+  @@index([status])
+  @@index([stripe_subscription_id])
+  @@index([trial_end])
+  @@index([current_period_end])
+  @@map("business_subscriptions")
+}
+
+model business_subscription_addon {
+  id                          Int      @id @default(autoincrement())
+  subscription_id             Int
+  addon_id                    Int
+  stripe_subscription_item_id String?  @unique @db.VarChar(255)
+  status                      String   @default("active") @db.VarChar(20)
+  created_at                  DateTime @default(now())
+
+  subscription business_subscription @relation(fields: [subscription_id], references: [id], onDelete: Cascade)
+  addon        subscription_addon    @relation(fields: [addon_id], references: [id])
+
+  @@unique([subscription_id, addon_id])
+  @@index([subscription_id])
+  @@index([addon_id])
+  @@map("business_subscription_addons")
+}
+
+model subscription_payment {
+  id                       Int       @id @default(autoincrement())
+  subscription_id          Int
+  amount_cents             Int
+  currency                 String    @default("usd") @db.VarChar(10)
+  status                   String    @db.VarChar(20)
+  stripe_payment_intent_id String?   @db.VarChar(255)
+  stripe_invoice_id        String?   @unique @db.VarChar(255)
+  invoice_url              String?
+  period_start             DateTime?
+  period_end               DateTime?
+  created_at               DateTime  @default(now())
+
+  subscription business_subscription @relation(fields: [subscription_id], references: [id])
+
+  @@index([subscription_id])
+  @@index([status])
+  @@index([created_at])
+  @@map("subscription_payments")
+}
+
+model stripe_webhook_event {
+  id              Int      @id @default(autoincrement())
+  stripe_event_id String   @unique @db.VarChar(255)
+  event_type      String   @db.VarChar(100)
+  processed_at    DateTime @default(now())
+
+  @@index([stripe_event_id])
+  @@index([event_type])
+  @@map("stripe_webhook_events")
+}
+
+model subscription_feature_usage {
+  id               Int      @id @default(autoincrement())
+  business_id      Int
+  feature          String   @db.VarChar(30)
+  period_start     DateTime
+  period_end       DateTime
+  usage_count      Int      @default(0)
+  last_warning_pct Int?
+  created_at       DateTime @default(now())
+  updated_at       DateTime @default(now())
+
+  @@unique([business_id, feature, period_start])
+  @@index([business_id, period_start])
+  @@index([business_id, feature])
+  @@map("subscription_feature_usage")
+}
+
+model user_device_token {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  token     String   @db.VarChar(512)
+  platform  String   @db.VarChar(10)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, token])
+  @@index([userId, active])
+  @@index([token])
+  @@map("user_device_tokens")
+}
+
+model vietlist_user_device_token {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  token     String   @db.VarChar(512)
+  platform  String   @db.VarChar(10)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  user vietlist_user @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, token])
+  @@index([userId, active])
+  @@index([token])
+  @@map("vietlist_user_device_tokens")
+}
+
+model technician_device_token {
+  id           Int      @id @default(autoincrement())
+  technicianId Int
+  token        String   @db.VarChar(512)
+  platform     String   @db.VarChar(10)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  technician technician @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+
+  @@unique([technicianId, token])
+  @@index([technicianId, active])
+  @@index([token])
+  @@map("technician_device_tokens")
+}
